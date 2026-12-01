@@ -329,10 +329,6 @@ function homePage() {
     '      </p>',
     '    </div>',
     '  </section>',
-    '  <dialog class="home-status" aria-labelledby="home-status-message">',
-    '    <p id="home-status-message">This website is a work in progress.</p>',
-    '    <form method="dialog"><button type="submit" autofocus>Close</button></form>',
-    '  </dialog>',
     '</main>',
   ].filter(Boolean).join('\n');
   return layout({

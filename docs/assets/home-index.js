@@ -3,24 +3,6 @@
 
   const stage = document.querySelector('.home-reel');
   const index = stage?.querySelector('.home-work-index');
-  const notice = document.querySelector('.home-status');
-
-  function showNotice() {
-    if (typeof notice?.showModal !== 'function') return;
-    const key = 'portfolio-wip-dismissed';
-    try {
-      if (sessionStorage.getItem(key) === '1') return;
-    } catch {
-      // The notice can still be dismissed when storage is unavailable.
-    }
-    notice.addEventListener('close', () => {
-      try { sessionStorage.setItem(key, '1'); }
-      catch { /* The current page stays usable without storage. */ }
-    }, { once: true });
-    notice.showModal();
-  }
-
-  showNotice();
   if (!index) return;
 
   const preview = new Image();
@@ -35,7 +17,7 @@
   }
 
   function show(link, x, y) {
-    if (!link || notice?.open) {
+    if (!link) {
       hide();
       return;
     }
@@ -57,7 +39,7 @@
   }
 
   preview.addEventListener('load', () => {
-    if (current && !notice?.open) preview.classList.add('is-visible');
+    if (current) preview.classList.add('is-visible');
   });
   function updatePreview(event) {
     if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
