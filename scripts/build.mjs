@@ -159,26 +159,30 @@ function cvLink(prefix, language) {
 }
 
 function siteHeader(prefix, route, language) {
+  const home = assetPrefix(prefix, language);
   const navigation = [
-    [prefix, t(language, 'Home', '首页'), ''],
+    [home, t(language, 'Home', '首页'), ''],
     [prefix + 'projects/', t(language, 'Projects', '项目'), 'projects/'],
     ...(press.length ? [[prefix + 'press/', t(language, 'Press', '报道'), 'press/']] : []),
     [prefix + 'about/', t(language, 'About', '关于'), 'about/'],
     [prefix + 'contact/', t(language, 'Contact', '联系'), 'contact/'],
   ];
   const alternate = t(language, 'zh-Hans', 'en');
-  const target = assetPrefix(prefix, language) + languagePath(alternate) + (route ?? '');
+  const switchLabel = t(language, '中文', 'EN');
   return [
     '<header class="site-header">',
-    '  <a class="wordmark" href="' + prefix + '" aria-label="' + t(language, 'Jiewen Hu home', '胡婕雯首页') + '">Jiewen Hu</a>',
+    '  <a class="wordmark" href="' + home + '" aria-label="' + t(language, 'Jiewen Hu home', '胡婕雯首页') + '">Jiewen Hu</a>',
     '  <nav class="site-navigation" aria-label="' + t(language, 'Main navigation', '主导航') + '">',
     ...navigation.map(([href, label, path]) => {
       let current = route === path ? ' aria-current="page"' : '';
       if (path === 'projects/' && route?.startsWith('work/')) current = ' aria-current="location"';
       return '    <a href="' + href + '"' + current + '>' + label + '</a>';
     }),
-    '    <a class="language-switch" href="' + target + '" lang="' + alternate + '" hreflang="' + alternate +
-      '">' + t(language, '中文', 'English') + '</a>',
+    ...(route ? [
+      '    <a class="language-switch" href="' + home + languagePath(alternate) + route +
+        '" lang="' + alternate + '" hreflang="' + alternate +
+        '" aria-label="' + t(language, '中文', 'English') + '">' + switchLabel + '</a>',
+    ] : []),
     '  </nav>',
     '</header>',
   ].join('\n');
@@ -220,9 +224,11 @@ function layout({ body, title, description, prefix, route, language, socialImage
     const canonical = new URL(languagePath(language) + route, siteUrl).href;
     tags.push(
       '  <link rel="canonical" href="' + escape(canonical) + '">',
-      ...languages.map((alternate) => '  <link rel="alternate" hreflang="' + alternate + '" href="' +
-        escape(new URL(languagePath(alternate) + route, siteUrl).href) + '">'),
-      '  <link rel="alternate" hreflang="x-default" href="' + escape(new URL(route, siteUrl).href) + '">',
+      ...(!home ? [
+        ...languages.map((alternate) => '  <link rel="alternate" hreflang="' + alternate + '" href="' +
+          escape(new URL(languagePath(alternate) + route, siteUrl).href) + '">'),
+        '  <link rel="alternate" hreflang="x-default" href="' + escape(new URL(route, siteUrl).href) + '">',
+      ] : []),
       '  <meta property="og:locale" content="' + t(language, 'en_US', 'zh_CN') + '">',
       '  <meta property="og:title" content="' + escape(title) + '">',
       '  <meta property="og:description" content="' + escape(description) + '">',
@@ -240,7 +246,7 @@ function layout({ body, title, description, prefix, route, language, socialImage
   tags.push('  <link rel="stylesheet" href="' + assets + 'assets/daylight.css?v=' + daylightStylesVersion + '">');
   tags.push('  <script defer src="' + assets + 'assets/archive-freshness.js?v=' + archiveFreshnessVersion + '"></script>');
   tags.push('  <script defer src="' + assets + 'assets/image-cursor.js?v=' + imageCursorScriptVersion + '"></script>');
-  tags.push('  <script defer src="' + assets + 'assets/language-switch.js?v=' + languageSwitchVersion + '"></script>');
+  if (route) tags.push('  <script defer src="' + assets + 'assets/language-switch.js?v=' + languageSwitchVersion + '"></script>');
   if (home) tags.push('  <script defer src="' + assets + 'assets/home-index.js?v=' + homeIndexScriptVersion + '"></script>');
   if (projectIndex) tags.push('  <script defer src="' + assets + 'assets/projects-preview.js?v=' + projectsPreviewScriptVersion + '"></script>');
   if (about) tags.push(
@@ -295,53 +301,71 @@ function orderedProjects(projects) {
   ];
 }
 
-function homePage(language, projects) {
-  const name = siteName(language);
-  const title = name + ' | ' + t(language, 'Landscape Architecture', '景观建筑');
-  const assets = assetPrefix('./', language);
+const homeTitle = 'Jiewen Hu | Landscape Architecture';
+
+function homePage() {
   const index = orderedProjects(projects).map((project) =>
-    '      <a href="./work/' + localPath(project.slug) + '/" data-project="' + project.slug + '" data-preview="' + assets + projectCover(project).src + '">' + escape(project.title) + '</a>'
+    '      <a href="./work/' + localPath(project.slug) + '/" data-project="' + project.slug + '" data-preview="./' + projectCover(project).src + '">' + escape(project.title) + '</a>'
   ).join('\n      <span aria-hidden="true">·</span>\n');
   const body = [
     '<main id="main-content" class="portfolio-home">',
-    '  <h1 class="sr-only">' + title + '</h1>',
+    '  <h1 class="sr-only">' + homeTitle + '</h1>',
     ...(index ? [
-      '  <section class="home-reel" id="work" aria-label="' + t(language, 'Selected projects', '精选项目') + '">',
-      '    <nav class="home-work-index" aria-label="' + t(language, 'Projects by title', '项目标题索引') + '">',
+      '  <section class="home-reel" id="work" aria-label="Selected projects">',
+      '    <nav class="home-work-index" aria-label="Projects by title">',
       index,
       '    </nav>',
       '  </section>',
     ] : []),
     '  <section class="portfolio-shell home-bio" id="about" aria-labelledby="home-about-title">',
     '    <div class="home-bio-inner">',
-    '      <h2 id="home-about-title" class="section-label">' + t(language, 'About', '关于') + '</h2>',
-    '      <p>' + t(language, biography, '胡婕雯是常驻费城的景观设计师。她关注景观如何承载记忆，以及生态修复如何为社区提供支持。') + '</p>',
-    '      <p>' + t(language, 'She practices at OLIN and holds a Master of Landscape Architecture from the University of Pennsylvania.', '她就职于 OLIN，拥有宾夕法尼亚大学景观建筑硕士学位。') + '</p>',
+    '      <h2 id="home-about-title" class="section-label">About</h2>',
+    '      <p>' + biography + '</p>',
+    '      <p>She practices at OLIN and holds a Master of Landscape Architecture from the University of Pennsylvania.</p>',
     '      <p class="home-bio-links">',
-    '        ' + cvLink('./', language),
-    '        <a href="./about/">' + t(language, 'About Jiewen', '了解胡婕雯') + ' <span aria-hidden="true">↗</span></a>',
-    '        <a href="./projects/">' + t(language, 'View projects', '查看项目') + ' <span aria-hidden="true">↗</span></a>',
+    '        ' + cvLink('./', 'en'),
+    '        <a href="./about/">About Jiewen <span aria-hidden="true">↗</span></a>',
+    '        <a href="./projects/">View projects <span aria-hidden="true">↗</span></a>',
     '      </p>',
     '    </div>',
     '  </section>',
     '  <dialog class="home-status" aria-labelledby="home-status-message">',
-    '    <p id="home-status-message">' + t(language, 'This website is a work in progress.', '本站仍在建设中。') + '</p>',
-    '    <form method="dialog"><button type="submit" autofocus>' + t(language, 'Close', '关闭') + '</button></form>',
+    '    <p id="home-status-message">This website is a work in progress.</p>',
+    '    <form method="dialog"><button type="submit" autofocus>Close</button></form>',
     '  </dialog>',
     '</main>',
   ].filter(Boolean).join('\n');
   return layout({
-    title,
-    description: t(language, introduction, '以景观设计与研究探索场所如何承载记忆，并随时间演变。'),
-    language,
+    title: homeTitle,
+    description: introduction,
+    language: 'en',
     prefix: './',
     route: '',
     socialImage: {
       url: new URL('media/home/wax-heat-and-light.jpg', siteUrl).href,
-      alt: t(language, 'Four backlit wax samples from Leaving Traces, held by hand to show their textures and translucency.', '《留痕》中的四块蜡样，手持逆光展示其纹理与透光性。'),
+      alt: 'Four backlit wax samples from Leaving Traces, held by hand to show their textures and translucency.',
     },
     body,
   });
+}
+
+function homeRedirectPage() {
+  return [
+    '<!doctype html>',
+    '<html lang="en">',
+    '<head>',
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    '  <meta name="robots" content="noindex">',
+    '  <link rel="canonical" href="' + siteUrl + '">',
+    '  <title>' + homeTitle + '</title>',
+    '  <script>location.replace("../" + location.hash);</script>',
+    '  <noscript><meta http-equiv="refresh" content="0;url=../"></noscript>',
+    '</head>',
+    '<body><p><a href="../">Home</a></p></body>',
+    '</html>',
+    '',
+  ].join('\n');
 }
 
 function projectIndexCard(project, index, language) {
@@ -858,10 +882,11 @@ function contactPage(language) {
 }
 
 function sitemap() {
-  const paths = ['', 'projects/', 'about/', 'contact/', ...(press.length ? ['press/'] : []), ...projects.map(({ slug }) => 'work/' + slug + '/')];
+  const paths = ['projects/', 'about/', 'contact/', ...(press.length ? ['press/'] : []), ...projects.map(({ slug }) => 'work/' + slug + '/')];
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '  <url><loc>' + escape(siteUrl) + '</loc></url>',
     ...languages.flatMap((language) => paths.map((path) =>
       '  <url><loc>' + escape(new URL(languagePath(language) + path, siteUrl).href) + '</loc></url>')),
     '</urlset>',
@@ -930,7 +955,6 @@ function writeLocale(language) {
   const awardsByYear = collectAwards(localizedProjects, localizedHonors);
   const write = (path, html) => writePage(localePrefix + path, html);
   return [
-    write('index.html', homePage(language, localizedProjects)),
     write('projects/index.html', projectsPage(language, localizedProjects)),
     write('about/index.html', aboutPage(language, awardsByYear)),
     write('contact/index.html', contactPage(language)),
@@ -942,6 +966,8 @@ function writeLocale(language) {
 }
 
 await Promise.all([
+  writePage('index.html', homePage()),
+  writePage('zh/index.html', homeRedirectPage()),
   ...languages.flatMap(writeLocale),
   writePage('sitemap.xml', sitemap()),
   writePage('archive-version.json', JSON.stringify(archiveVersions, null, 2) + '\n'),
