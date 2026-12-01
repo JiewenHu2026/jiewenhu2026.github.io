@@ -168,7 +168,7 @@ function siteHeader(prefix, route, language) {
     [prefix + 'contact/', t(language, 'Contact', '联系'), 'contact/'],
   ];
   const alternate = t(language, 'zh-Hans', 'en');
-  const switchLabel = t(language, '中文', 'EN');
+  const switchLabel = t(language, '中', 'EN');
   return [
     '<header class="site-header">',
     '  <a class="wordmark" href="' + home + '" aria-label="' + t(language, 'Jiewen Hu home', '胡婕雯首页') + '">Jiewen Hu</a>',
