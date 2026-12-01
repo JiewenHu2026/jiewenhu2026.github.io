@@ -48,6 +48,18 @@
   color: var(--accent);
 }
 
+.site-header .language-switch {
+  color: var(--ink);
+}
+
+.language-switch::before {
+  content: "";
+  width: 1px;
+  height: .9em;
+  margin-inline-end: clamp(7px, 1.2vw, 18px);
+  background: var(--line);
+}
+
 .portfolio-shell {
   width: min(100% - 2 * var(--margin), var(--portfolio-width));
   margin-inline: auto;
@@ -455,6 +467,29 @@
 
   .site-header nav a {
     flex: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .site-header {
+    gap: 6px;
+    padding-inline: 9px;
+  }
+
+  .site-header > a.wordmark {
+    letter-spacing: .025em;
+  }
+
+  .site-header .site-navigation {
+    gap: 4px;
+  }
+
+  .site-header .site-navigation a {
+    font-size: .7rem;
+  }
+
+  .language-switch::before {
+    margin-inline-end: 4px;
   }
 }
 

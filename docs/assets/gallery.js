@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang);
   const gallery = document.querySelector('[data-gallery]');
   const viewport = gallery?.querySelector('.project-slides');
   const slides = [...(gallery?.querySelectorAll('[data-slide]') || [])];
@@ -25,7 +26,7 @@
   status.setAttribute('aria-live', 'polite');
   status.setAttribute('aria-atomic', 'true');
   gallery.tabIndex = -1;
-  viewport.setAttribute('aria-roledescription', 'carousel');
+  viewport.setAttribute('aria-roledescription', chinese ? '轮播图' : 'carousel');
   nav?.style.setProperty('--dots', slides.length);
 
   const byId = new Map();
@@ -101,8 +102,10 @@
       });
       const caption = slides[active].getAttribute('aria-label') ||
         slides[active].querySelector('figcaption, h2')?.textContent.trim() ||
-        slides[active].querySelector('img')?.alt || 'Project page';
-      status.textContent = (active + 1) + ' of ' + slides.length + ': ' + caption;
+        slides[active].querySelector('img')?.alt || (chinese ? '项目页面' : 'Project page');
+      status.textContent = chinese
+        ? `第 ${active + 1} 页，共 ${slides.length} 页：${caption}`
+        : (active + 1) + ' of ' + slides.length + ': ' + caption;
       const dot = dots.find(item => dotIndex(item) === active);
       if (dot && nav) {
         if (dot.offsetTop < nav.scrollTop) nav.scrollTop = dot.offsetTop;

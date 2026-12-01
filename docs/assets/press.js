@@ -2,6 +2,7 @@ const index = document.querySelector('[data-press-index]');
 const filters = index?.querySelector('[data-press-filters]');
 
 if (filters) {
+  const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang);
   const year = filters.querySelector('#press-year');
   const publisher = filters.querySelector('#press-publisher');
   const empty = index.querySelector('[data-press-empty]');
@@ -27,7 +28,7 @@ if (filters) {
       section.hidden = !visible;
     }
     empty.hidden = count > 0;
-    const message = count ? count + (count === 1 ? ' press entry' : ' press entries') : empty.textContent;
+    const message = count ? (chinese ? `共 ${count} 则报道` : count + (count === 1 ? ' press entry' : ' press entries')) : empty.textContent;
     if (status.textContent !== message) status.textContent = message;
   }
 

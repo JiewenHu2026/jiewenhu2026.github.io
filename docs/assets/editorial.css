@@ -55,6 +55,26 @@
   font-style: italic;
 }
 
+:lang(zh-Hans) .home-work-index {
+  letter-spacing: normal;
+  line-height: 1.38;
+}
+
+:lang(zh-Hans) :is(.home-work-index, .selected-projects) [data-project] {
+  --home-title-spacing: normal;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+:lang(zh-Hans) :is(.home-work-index, .selected-projects) :is(
+  [data-project="leaving-traces"],
+  [data-project="back-to-roots"],
+  [data-project="soil-holds"],
+  [data-project="the-latent-ground"],
+  [data-project="whispers-beyond-the-looking-glass"]
+) {
+  font-family: "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+}
+
 .home-work-index a:hover {
   color: var(--accent);
 }

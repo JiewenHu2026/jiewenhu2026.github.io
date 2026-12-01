@@ -6,7 +6,23 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const docs = join(root, 'docs');
 const siteUrl = 'https://jiewenhu2026.github.io/';
-const name = 'Jiewen Hu';
+const languages = ['en', 'zh-Hans'];
+
+function t(language, english, chinese) {
+  return language === 'zh-Hans' ? chinese : english;
+}
+
+function siteName(language) {
+  return t(language, 'Jiewen Hu', '胡婕雯');
+}
+
+function languagePath(language) {
+  return t(language, '', 'zh/');
+}
+
+function assetPrefix(prefix, language) {
+  return prefix.startsWith('/') ? '/' : prefix + t(language, '', '../');
+}
 
 async function readContent(name) {
   const text = await readFile(join(root, 'content', name), 'utf8');
@@ -20,10 +36,13 @@ function readOptionalContent(name) {
   });
 }
 
-const [projects, pressRecords, honors] = await Promise.all([
+const [projects, pressRecords, honors, projectTranslations, pressTranslations, honorTranslations] = await Promise.all([
   readContent('projects.json'),
   readOptionalContent('press.json'),
   readOptionalContent('honors.json'),
+  readContent('projects.zh.json'),
+  readContent('press.zh.json'),
+  readContent('honors.zh.json'),
 ]);
 
 async function readVersionSource(path) {
@@ -61,6 +80,7 @@ const comicScriptVersion = assetVersion(await readVersionSource(join(docs, 'asse
 const imageCursorScriptVersion = assetVersion(await readVersionSource(join(docs, 'assets', 'image-cursor.js')));
 const homeIndexScriptVersion = assetVersion(await readVersionSource(join(docs, 'assets', 'home-index.js')));
 const projectsPreviewScriptVersion = assetVersion(await readVersionSource(join(docs, 'assets', 'projects-preview.js')));
+const languageSwitchVersion = assetVersion(await readVersionSource(join(docs, 'assets', 'language-switch.js')));
 const cvPath = 'files/jiewen-hu-cv.pdf';
 const cvVersion = assetVersion(await readFile(join(docs, cvPath)));
 
@@ -73,6 +93,8 @@ const sharedArchiveSources = await Promise.all([
   archiveFreshnessScript,
   readVersionSource(join(docs, 'assets', 'reference-type.css')),
   pressScript,
+  imageCursorScriptVersion,
+  languageSwitchVersion,
 ]);
 
 function archiveVersion(data) {
@@ -82,12 +104,15 @@ function archiveVersion(data) {
 }
 
 const archiveVersions = {
-  press: archiveVersion(pressRecords),
+  press: archiveVersion([pressRecords, pressTranslations]),
   awards: archiveVersion([
     projects.map(({ slug, title, year, awards }) => ({ slug, title, year, awards })),
     honors,
+    projectTranslations,
+    honorTranslations,
     aboutStylesVersion,
     aboutRevealVersion,
+    cvVersion,
   ]),
 };
 
@@ -128,42 +153,48 @@ function paragraphs(items = []) {
   return items.map((item) => '<p>' + escape(item) + '</p>').join('\n');
 }
 
-function cvLink(prefix) {
-  return '<a href="' + prefix + cvPath + '?v=' + cvVersion + '" target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span></a>';
+function cvLink(prefix, language) {
+  return '<a href="' + assetPrefix(prefix, language) + cvPath + '?v=' + cvVersion +
+    '" target="_blank" rel="noopener">' + t(language, 'View CV', '查看英文简历') + ' <span aria-hidden="true">↗</span></a>';
 }
 
-function siteHeader(prefix, route) {
+function siteHeader(prefix, route, language) {
   const navigation = [
-    [prefix, 'Home', ''],
-    [prefix + 'projects/', 'Projects', 'projects/'],
-    ...(press.length ? [[prefix + 'press/', 'Press', 'press/']] : []),
-    [prefix + 'about/', 'About', 'about/'],
-    [prefix + 'contact/', 'Contact', 'contact/'],
+    [prefix, t(language, 'Home', '首页'), ''],
+    [prefix + 'projects/', t(language, 'Projects', '项目'), 'projects/'],
+    ...(press.length ? [[prefix + 'press/', t(language, 'Press', '报道'), 'press/']] : []),
+    [prefix + 'about/', t(language, 'About', '关于'), 'about/'],
+    [prefix + 'contact/', t(language, 'Contact', '联系'), 'contact/'],
   ];
+  const alternate = t(language, 'zh-Hans', 'en');
+  const target = assetPrefix(prefix, language) + languagePath(alternate) + (route ?? '');
   return [
     '<header class="site-header">',
-    '  <a class="wordmark" href="' + prefix + '" aria-label="Jiewen Hu home">' + name + '</a>',
-    '  <nav class="site-navigation" aria-label="Main navigation">',
+    '  <a class="wordmark" href="' + prefix + '" aria-label="' + t(language, 'Jiewen Hu home', '胡婕雯首页') + '">Jiewen Hu</a>',
+    '  <nav class="site-navigation" aria-label="' + t(language, 'Main navigation', '主导航') + '">',
     ...navigation.map(([href, label, path]) => {
       let current = route === path ? ' aria-current="page"' : '';
       if (path === 'projects/' && route?.startsWith('work/')) current = ' aria-current="location"';
       return '    <a href="' + href + '"' + current + '>' + label + '</a>';
     }),
+    '    <a class="language-switch" href="' + target + '" lang="' + alternate + '" hreflang="' + alternate +
+      '">' + t(language, '中文', 'English') + '</a>',
     '  </nav>',
     '</header>',
   ].join('\n');
 }
 
-function philadelphiaClock(indent = '') {
+function philadelphiaClock(language, indent = '') {
   return [
-    '<aside class="philadelphia-clock" id="philadelphia-clock" aria-label="Local time in Philadelphia" hidden>',
-    '  <p>Philadelphia · <time id="philadelphia-clock-time"></time></p>',
-    '  <p>The site follows the city’s daylight.</p>',
+    '<aside class="philadelphia-clock" id="philadelphia-clock" aria-label="' + t(language, 'Local time in Philadelphia', '费城当地时间') + '" hidden>',
+    '  <p>' + t(language, 'Philadelphia', '费城') + ' · <time id="philadelphia-clock-time"></time></p>',
+    '  <p>' + t(language, 'The site follows the city’s daylight.', '网站配色随费城的昼夜变化。') + '</p>',
     '</aside>',
   ].map((line) => indent + line).join('\n');
 }
 
-function layout({ body, title, description, prefix, route, socialImage, hasBook = false, notFound = false }) {
+function layout({ body, title, description, prefix, route, language, socialImage, hasBook = false, notFound = false }) {
+  const assets = assetPrefix(prefix, language);
   const home = route === '';
   const about = route === 'about/';
   const project = route?.startsWith('work/');
@@ -173,22 +204,26 @@ function layout({ body, title, description, prefix, route, socialImage, hasBook 
   const archiveAttributes = archive ? ' data-archive="' + archive + '" data-archive-version="' + archiveVersions[archive] + '"' : '';
   const tags = [
     '<!doctype html>',
-    '<html lang="en">',
+    '<html lang="' + language + '">',
     '<head>',
     '  <meta charset="utf-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1">',
     '  <title>' + escape(title) + '</title>',
     '  <meta name="description" content="' + escape(description) + '">',
     '  <meta name="theme-color" content="#000000">',
-    '  <script src="' + prefix + 'assets/philadelphia-clock.js?v=' + clockScriptVersion + '"></script>',
-    '  <link rel="icon" type="image/svg+xml" href="' + prefix + 'assets/mark.svg">',
+    '  <script src="' + assets + 'assets/philadelphia-clock.js?v=' + clockScriptVersion + '"></script>',
+    '  <link rel="icon" type="image/svg+xml" href="' + assets + 'assets/mark.svg">',
   ];
   if (notFound) {
     tags.push('  <meta name="robots" content="noindex">');
   } else {
-    const canonical = new URL(route, siteUrl).href;
+    const canonical = new URL(languagePath(language) + route, siteUrl).href;
     tags.push(
       '  <link rel="canonical" href="' + escape(canonical) + '">',
+      ...languages.map((alternate) => '  <link rel="alternate" hreflang="' + alternate + '" href="' +
+        escape(new URL(languagePath(alternate) + route, siteUrl).href) + '">'),
+      '  <link rel="alternate" hreflang="x-default" href="' + escape(new URL(route, siteUrl).href) + '">',
+      '  <meta property="og:locale" content="' + t(language, 'en_US', 'zh_CN') + '">',
       '  <meta property="og:title" content="' + escape(title) + '">',
       '  <meta property="og:description" content="' + escape(description) + '">',
       '  <meta property="og:type" content="website">',
@@ -199,37 +234,38 @@ function layout({ body, title, description, prefix, route, socialImage, hasBook 
       if (socialImage.alt) tags.push('  <meta property="og:image:alt" content="' + escape(socialImage.alt) + '">');
     }
   }
-  tags.push('  <link rel="stylesheet" href="' + prefix + 'assets/site.css?v=' + siteStylesVersion + '">');
-  tags.push('  <link rel="stylesheet" href="' + prefix + 'assets/portfolio.css?v=' + portfolioStylesVersion + '">');
-  tags.push('  <link rel="stylesheet" href="' + prefix + 'assets/reference-type.css">');
-  tags.push('  <link rel="stylesheet" href="' + prefix + 'assets/daylight.css?v=' + daylightStylesVersion + '">');
-  tags.push('  <script defer src="' + prefix + 'assets/archive-freshness.js?v=' + archiveFreshnessVersion + '"></script>');
-  tags.push('  <script defer src="' + prefix + 'assets/image-cursor.js?v=' + imageCursorScriptVersion + '"></script>');
-  if (home) tags.push('  <script defer src="' + prefix + 'assets/home-index.js?v=' + homeIndexScriptVersion + '"></script>');
-  if (projectIndex) tags.push('  <script defer src="' + prefix + 'assets/projects-preview.js?v=' + projectsPreviewScriptVersion + '"></script>');
+  tags.push('  <link rel="stylesheet" href="' + assets + 'assets/site.css?v=' + siteStylesVersion + '">');
+  tags.push('  <link rel="stylesheet" href="' + assets + 'assets/portfolio.css?v=' + portfolioStylesVersion + '">');
+  tags.push('  <link rel="stylesheet" href="' + assets + 'assets/reference-type.css">');
+  tags.push('  <link rel="stylesheet" href="' + assets + 'assets/daylight.css?v=' + daylightStylesVersion + '">');
+  tags.push('  <script defer src="' + assets + 'assets/archive-freshness.js?v=' + archiveFreshnessVersion + '"></script>');
+  tags.push('  <script defer src="' + assets + 'assets/image-cursor.js?v=' + imageCursorScriptVersion + '"></script>');
+  tags.push('  <script defer src="' + assets + 'assets/language-switch.js?v=' + languageSwitchVersion + '"></script>');
+  if (home) tags.push('  <script defer src="' + assets + 'assets/home-index.js?v=' + homeIndexScriptVersion + '"></script>');
+  if (projectIndex) tags.push('  <script defer src="' + assets + 'assets/projects-preview.js?v=' + projectsPreviewScriptVersion + '"></script>');
   if (about) tags.push(
-    '  <link rel="stylesheet" href="' + prefix + 'assets/about.css?v=' + aboutStylesVersion + '">',
-    '  <script defer src="' + prefix + 'assets/about-reveal.js?v=' + aboutRevealVersion + '"></script>',
+    '  <link rel="stylesheet" href="' + assets + 'assets/about.css?v=' + aboutStylesVersion + '">',
+    '  <script defer src="' + assets + 'assets/about-reveal.js?v=' + aboutRevealVersion + '"></script>',
   );
-  if (route === 'press/') tags.push('  <script defer src="' + prefix + 'assets/press.js?v=' + pressScriptVersion + '"></script>');
-  if (editorial) tags.push('  <link rel="stylesheet" href="' + prefix + 'assets/editorial.css?v=' + editorialStylesVersion + '">');
+  if (route === 'press/') tags.push('  <script defer src="' + assets + 'assets/press.js?v=' + pressScriptVersion + '"></script>');
+  if (editorial) tags.push('  <link rel="stylesheet" href="' + assets + 'assets/editorial.css?v=' + editorialStylesVersion + '">');
   if (project) tags.push(
-    '  <link rel="stylesheet" href="' + prefix + 'assets/project-gallery.css?v=' + projectGalleryStylesVersion + '">',
-    '  <script defer src="' + prefix + 'assets/gallery.js?v=' + galleryScriptVersion + '"></script>',
+    '  <link rel="stylesheet" href="' + assets + 'assets/project-gallery.css?v=' + projectGalleryStylesVersion + '">',
+    '  <script defer src="' + assets + 'assets/gallery.js?v=' + galleryScriptVersion + '"></script>',
   );
   if (hasBook) tags.push(
-    '  <link rel="stylesheet" href="' + prefix + 'assets/comic-reader.css?v=' + comicStylesVersion + '">',
-    '  <script defer src="' + prefix + 'assets/vendor/page-flip-2.0.7.browser.js"></script>',
-    '  <script defer src="' + prefix + 'assets/comic-reader.js?v=' + comicScriptVersion + '"></script>',
+    '  <link rel="stylesheet" href="' + assets + 'assets/comic-reader.css?v=' + comicStylesVersion + '">',
+    '  <script defer src="' + assets + 'assets/vendor/page-flip-2.0.7.browser.js"></script>',
+    '  <script defer src="' + assets + 'assets/comic-reader.js?v=' + comicScriptVersion + '"></script>',
   );
   tags.push(
     '</head>',
     '<body' + (project ? ' class="project-body"' : '') + archiveAttributes + '>',
-    '<a class="skip-link" href="#main-content">Skip to content</a>',
-    siteHeader(prefix, route),
+    '<a class="skip-link" href="#main-content">' + t(language, 'Skip to content', '跳转到正文') + '</a>',
+    siteHeader(prefix, route, language),
     body,
   );
-  if (home || projectIndex) tags.push(philadelphiaClock());
+  if (home || projectIndex) tags.push(philadelphiaClock(language));
   tags.push('</body>', '</html>', '');
   return tags.join('\n');
 }
@@ -248,7 +284,7 @@ function projectCover(project) {
   return { src: projectMedia(project, project.cover || slide.file), alt: project.coverAlt || slide.alt };
 }
 
-function orderedProjects() {
+function orderedProjects(projects) {
   const featured = featuredSlugs.map((slug) => projects.find((project) => project.slug === slug)).filter(Boolean);
   const last = lastProjectSlugs.map((slug) => projects.find((project) => project.slug === slug)).filter(Boolean);
   const entries = [...projects].sort((a, b) => Number(b.year) - Number(a.year));
@@ -259,52 +295,56 @@ function orderedProjects() {
   ];
 }
 
-function homePage() {
-  const index = orderedProjects().map((project) =>
-    '      <a href="./work/' + localPath(project.slug) + '/" data-project="' + project.slug + '" data-preview="./' + projectCover(project).src + '">' + escape(project.title) + '</a>'
+function homePage(language, projects) {
+  const name = siteName(language);
+  const title = name + ' | ' + t(language, 'Landscape Architecture', '景观建筑');
+  const assets = assetPrefix('./', language);
+  const index = orderedProjects(projects).map((project) =>
+    '      <a href="./work/' + localPath(project.slug) + '/" data-project="' + project.slug + '" data-preview="' + assets + projectCover(project).src + '">' + escape(project.title) + '</a>'
   ).join('\n      <span aria-hidden="true">·</span>\n');
   const body = [
     '<main id="main-content" class="portfolio-home">',
-    '  <h1 class="sr-only">' + name + ' | Landscape Architecture</h1>',
+    '  <h1 class="sr-only">' + title + '</h1>',
     ...(index ? [
-      '  <section class="home-reel" id="work" aria-label="Selected projects">',
-      '    <nav class="home-work-index" aria-label="Projects by title">',
+      '  <section class="home-reel" id="work" aria-label="' + t(language, 'Selected projects', '精选项目') + '">',
+      '    <nav class="home-work-index" aria-label="' + t(language, 'Projects by title', '项目标题索引') + '">',
       index,
       '    </nav>',
       '  </section>',
     ] : []),
     '  <section class="portfolio-shell home-bio" id="about" aria-labelledby="home-about-title">',
     '    <div class="home-bio-inner">',
-    '      <h2 id="home-about-title" class="section-label">About</h2>',
-    '      <p>' + biography + '</p>',
-    '      <p>She practices at OLIN and holds a Master of Landscape Architecture from the University of Pennsylvania.</p>',
+    '      <h2 id="home-about-title" class="section-label">' + t(language, 'About', '关于') + '</h2>',
+    '      <p>' + t(language, biography, '胡婕雯是常驻费城的景观设计师。她关注景观如何承载记忆，以及生态修复如何为社区提供支持。') + '</p>',
+    '      <p>' + t(language, 'She practices at OLIN and holds a Master of Landscape Architecture from the University of Pennsylvania.', '她就职于 OLIN，拥有宾夕法尼亚大学景观建筑硕士学位。') + '</p>',
     '      <p class="home-bio-links">',
-    '        ' + cvLink('./'),
-    '        <a href="./about/">About Jiewen <span aria-hidden="true">↗</span></a>',
-    '        <a href="./projects/">View projects <span aria-hidden="true">↗</span></a>',
+    '        ' + cvLink('./', language),
+    '        <a href="./about/">' + t(language, 'About Jiewen', '了解胡婕雯') + ' <span aria-hidden="true">↗</span></a>',
+    '        <a href="./projects/">' + t(language, 'View projects', '查看项目') + ' <span aria-hidden="true">↗</span></a>',
     '      </p>',
     '    </div>',
     '  </section>',
     '  <dialog class="home-status" aria-labelledby="home-status-message">',
-    '    <p id="home-status-message">This website is a work in progress.</p>',
-    '    <form method="dialog"><button type="submit" autofocus>Close</button></form>',
+    '    <p id="home-status-message">' + t(language, 'This website is a work in progress.', '本站仍在建设中。') + '</p>',
+    '    <form method="dialog"><button type="submit" autofocus>' + t(language, 'Close', '关闭') + '</button></form>',
     '  </dialog>',
     '</main>',
   ].filter(Boolean).join('\n');
   return layout({
-    title: name + ' | Landscape Architecture',
-    description: introduction,
+    title,
+    description: t(language, introduction, '以景观设计与研究探索场所如何承载记忆，并随时间演变。'),
+    language,
     prefix: './',
     route: '',
     socialImage: {
       url: new URL('media/home/wax-heat-and-light.jpg', siteUrl).href,
-      alt: 'Four backlit wax samples from Leaving Traces, held by hand to show their textures and translucency.',
+      alt: t(language, 'Four backlit wax samples from Leaving Traces, held by hand to show their textures and translucency.', '《留痕》中的四块蜡样，手持逆光展示其纹理与透光性。'),
     },
     body,
   });
 }
 
-function projectIndexCard(project, index) {
+function projectIndexCard(project, index, language) {
   const cover = projectCover(project);
   const { width, height } = project.coverSize ?? {};
   const dimensions = width && height ? ' width="' + escape(width) + '" height="' + escape(height) + '"' : '';
@@ -312,7 +352,7 @@ function projectIndexCard(project, index) {
   return [
     '      <li>',
     '        <a class="selected-project-card" href="../work/' + localPath(project.slug) + '/">',
-    '          <span class="selected-project-image"><img src="../' + cover.src + '" alt=""' + dimensions + loading + ' decoding="async"></span>',
+    '          <span class="selected-project-image"><img src="' + assetPrefix('../', language) + cover.src + '" alt=""' + dimensions + loading + ' decoding="async"></span>',
     '          <span class="selected-project-caption">',
     '            <span class="selected-project-title" data-project="' + project.slug + '">' + escape(project.title) + '</span>',
     '            <span class="selected-project-location">' + escape(project.location) + '</span>',
@@ -322,64 +362,79 @@ function projectIndexCard(project, index) {
   ].join('\n');
 }
 
-function projectsPage() {
+function projectsPage(language, projects) {
+  const name = siteName(language);
   const body = [
     '<main id="main-content" class="project-index">',
     '  <section class="editorial-shell project-index-selected" id="project-archive" aria-labelledby="selected-projects">',
-    '    <h1 class="sr-only" id="selected-projects">Projects</h1>',
+    '    <h1 class="sr-only" id="selected-projects">' + t(language, 'Projects', '项目') + '</h1>',
     '    <ul class="selected-projects">',
-    ...orderedProjects().map(projectIndexCard),
+    ...orderedProjects(projects).map((project, index) => projectIndexCard(project, index, language)),
     '    </ul>',
     '  </section>',
     '</main>',
   ].join('\n');
   return layout({
-    title: 'Projects | ' + name,
-    description: 'An index of landscape design and research projects by ' + name + '.',
+    title: t(language, 'Projects', '项目') + ' | ' + name,
+    description: t(language, 'An index of landscape design and research projects by ' + name + '.', '胡婕雯的景观设计与研究项目索引。'),
+    language,
     prefix: '../',
     route: 'projects/',
     body,
   });
 }
 
-function aboutPage() {
+function aboutPage(language, awardsByYear) {
+  const name = siteName(language);
   const body = [
     '<main id="main-content" class="portfolio-shell archive-page about-page">',
     '  <header class="archive-heading about-heading">',
-    '    <h1 data-about-reveal>About</h1>',
+    '    <h1 data-about-reveal>' + t(language, 'About', '关于') + '</h1>',
     '    <div class="about-bio" data-about-reveal data-about-reveal-delay="intro">',
-    '      <p class="about-lead">Jiewen Hu is an internationally recognized landscape designer and researcher working across cultural landscapes, collective memory, and material expression. She explores how public spaces can give form to complex histories and foster healing, belonging, and shared experience.</p>',
-    '      <p>Based in Philadelphia, Jiewen is a Landscape Designer II at OLIN. She holds a Master of Landscape Architecture from the University of Pennsylvania.</p>',
-    '      <p>Her honors include two ASLA National Student Honor Awards, first place in the ASLA Emerging Professionals Design Competition, and a category win in the professional division of the IFLA Global Landscape Architecture Awards. Her projects have also earned first place in World Landscape Architecture’s Design the World You Want competition, the Karl Foerster Commendation at the Peter Joseph Lenné Prize, and a win in the professional Conceptual Landscape category at the BLT Built Design Awards.</p>',
-    '      <p>Her work has been <a href="../press/" aria-label="Press and publications">featured by</a> <em>Landscape Architecture Magazine</em>, ASLA LAND, World Landscape Architecture, Landezine, Penn Weitzman, Archinect, Urbanize LA, and Secret Los Angeles. Her projects have been exhibited in Berlin and Hong Kong, and as part of Melbourne Design Week.</p>',
+    '      <p class="about-lead">' + t(language,
+      'Jiewen Hu is an internationally recognized landscape designer and researcher working across cultural landscapes, collective memory, and material expression. She explores how public spaces can give form to complex histories and foster healing, belonging, and shared experience.',
+      '胡婕雯是获得国际认可的景观设计师与研究者，关注文化景观、集体记忆与材料表达。她探索公共空间如何呈现复杂的历史，并为疗愈、归属感与共同体验创造条件。') + '</p>',
+    '      <p>' + t(language,
+      'Based in Philadelphia, Jiewen is a Landscape Designer II at OLIN. She holds a Master of Landscape Architecture from the University of Pennsylvania.',
+      '她常驻费城，在 OLIN 担任二级景观设计师，拥有宾夕法尼亚大学景观建筑硕士学位。') + '</p>',
+    '      <p>' + t(language,
+      'Her honors include two ASLA National Student Honor Awards, first place in the ASLA Emerging Professionals Design Competition, and a category win in the professional division of the IFLA Global Landscape Architecture Awards. Her projects have also earned first place in World Landscape Architecture’s Design the World You Want competition, the Karl Foerster Commendation at the Peter Joseph Lenné Prize, and a win in the professional Conceptual Landscape category at the BLT Built Design Awards.',
+      '她曾两次获得美国景观设计师协会（ASLA）全国学生荣誉奖，在 ASLA 新锐专业人士设计竞赛中获得第一名，并获国际景观设计师联合会（IFLA）全球景观建筑奖专业组类别奖。她的项目还获得了 World Landscape Architecture「设计你向往的世界」竞赛第一名、彼得·约瑟夫·伦内奖卡尔·福尔斯特嘉奖，以及 BLT 建成设计奖专业组概念景观类别奖。') + '</p>',
+    t(language,
+      '      <p>Her work has been <a href="../press/" aria-label="Press and publications">featured by</a> <em>Landscape Architecture Magazine</em>, ASLA LAND, World Landscape Architecture, Landezine, Penn Weitzman, Archinect, Urbanize LA, and Secret Los Angeles. Her projects have been exhibited in Berlin and Hong Kong, and as part of Melbourne Design Week.</p>',
+      '      <p>她的作品曾获 <em>Landscape Architecture Magazine</em>、ASLA LAND、World Landscape Architecture、Landezine、宾大魏茨曼设计学院、Archinect、Urbanize LA 和 Secret Los Angeles <a href="../press/" aria-label="媒体报道与出版">报道</a>，并曾在柏林、香港及墨尔本设计周展出。</p>'),
     '      <div class="about-actions">',
-    '        <a href="#awards">Recognition <span aria-hidden="true">↓</span></a>',
-    '        ' + cvLink('../'),
+    '        <a href="#awards">' + t(language, 'Recognition', '荣誉') + ' <span aria-hidden="true">↓</span></a>',
+    '        ' + cvLink('../', language),
     '      </div>',
     '    </div>',
     '  </header>',
     '  <section class="about-section" aria-labelledby="education">',
-    '    <h2 class="section-label" id="education" data-about-reveal data-about-reveal-delay="section">Education</h2>',
+    '    <h2 class="section-label" id="education" data-about-reveal data-about-reveal-delay="section">' + t(language, 'Education', '教育经历') + '</h2>',
     '    <div class="about-row" data-about-reveal data-about-reveal-delay="section">',
-    '      <p class="about-meta"><time datetime="2024">2024</time><br>Philadelphia, PA</p>',
-    '      <div><h3><a href="https://www.design.upenn.edu/yes2024/jiewen-hu">University of Pennsylvania</a></h3><p>Master of Landscape Architecture</p><p>Certificate in GIS and Spatial Analysis</p></div>',
+    '      <p class="about-meta"><time datetime="2024">2024</time><br>' + t(language, 'Philadelphia, PA', '美国宾夕法尼亚州费城') + '</p>',
+    '      <div><h3><a href="https://www.design.upenn.edu/yes2024/jiewen-hu">' + t(language, 'University of Pennsylvania', '宾夕法尼亚大学') + '</a></h3><p>' + t(language, 'Master of Landscape Architecture', '景观建筑硕士') + '</p><p>' + t(language, 'Certificate in GIS and Spatial Analysis', '地理信息系统与空间分析证书') + '</p></div>',
     '    </div>',
-    "    <div class=\"about-row additional-profile-row\" data-about-reveal><p class=\"about-meta\"><time datetime=\"2021\">2021</time><br>Hangzhou, China</p><div><h3>Zhejiang University</h3><p>Bachelor’s degree in Landscape Gardening</p></div></div>",
+    '    <div class="about-row additional-profile-row" data-about-reveal><p class="about-meta"><time datetime="2021">2021</time><br>' +
+      t(language, 'Hangzhou, China', '中国杭州') + '</p><div><h3>' + t(language, 'Zhejiang University', '浙江大学') +
+      '</h3><p>' + t(language, 'Bachelor’s degree in Landscape Gardening', '园林专业学士') + '</p></div></div>',
     '  </section>',
     '  <section class="about-section" aria-labelledby="practice">',
-    '    <h2 class="section-label" id="practice" data-about-reveal>Practice</h2>',
+    '    <h2 class="section-label" id="practice" data-about-reveal>' + t(language, 'Practice', '从业经历') + '</h2>',
     '    <div class="about-row" data-about-reveal>',
-    '      <p class="about-meta">Philadelphia, PA</p>',
-    '      <div><h3><a href="https://theolinstudio.com/jiewen-hu/">OLIN</a></h3><p>Landscape Designer II</p></div>',
+    '      <p class="about-meta">' + t(language, 'Philadelphia, PA', '美国宾夕法尼亚州费城') + '</p>',
+    '      <div><h3><a href="https://theolinstudio.com/jiewen-hu/">OLIN</a></h3><p>' + t(language, 'Landscape Designer II', '二级景观设计师') + '</p></div>',
     '    </div>',
-    '    <div class="about-row additional-profile-row" data-about-reveal><p class="about-meta">Previous experience</p><div><h3>SWA Group, Studio Outside, and Jonathan Alderson Landscape Architects</h3></div></div>',
+    '    <div class="about-row additional-profile-row" data-about-reveal><p class="about-meta">' + t(language, 'Previous experience', '过往经历') + '</p><div><h3>' +
+      t(language, 'SWA Group, Studio Outside, and Jonathan Alderson Landscape Architects', 'SWA Group、Studio Outside 与 Jonathan Alderson Landscape Architects') + '</h3></div></div>',
     '  </section>',
-    aboutAwards(),
+    aboutAwards(language, awardsByYear),
     '</main>',
   ].join('\n');
   return layout({
-    title: 'About | ' + name,
-    description: 'Biography, practice, education, awards, and official announcements for Jiewen Hu, a landscape designer based in Philadelphia.',
+    title: t(language, 'About', '关于') + ' | ' + name,
+    description: t(language, 'Biography, practice, education, awards, and official announcements for Jiewen Hu, a landscape designer based in Philadelphia.', '费城景观设计师胡婕雯的个人简介、从业及教育经历、所获荣誉与官方公告。'),
+    language,
     prefix: '../',
     route: 'about/',
     body,
@@ -398,18 +453,19 @@ const leavingTracesImageAnchors = {
   'storytelling-center.webp': 'storytelling-center',
 };
 
-function projectDrawing(project, slide, index) {
+function projectDrawing(project, slide, index, language) {
   const id = 'slide-' + (index === 0 ? 1 : index + 2);
-  const path = '../../' + projectMedia(project, slide.file);
-  const label = slide.label && slide.label !== 'Project overview' ? slide.label : slide.alt;
-  const caption = slide.caption === 'Project overview' ? '' : slide.caption ?? label;
+  const path = assetPrefix('../../', language) + projectMedia(project, slide.file);
+  const overview = t(language, 'Project overview', '项目概览');
+  const label = slide.label && slide.label !== overview ? slide.label : slide.alt;
+  const caption = slide.caption === overview ? '' : slide.caption ?? label;
   const imageLoading = index === 0 ? ' fetchpriority="high"' : ' loading="lazy"';
   const aliases = [
     index === 1 ? 'drawings-title' : '',
     project.slug === 'leaving-traces' ? leavingTracesImageAnchors[slide.file] : '',
   ].filter(Boolean).join(' ');
   const narrative = index === project.slides.length - 1 && project.narrative?.paragraphs?.length
-    ? ' <button type="button" class="narrative-trigger requires-js" data-narrative aria-haspopup="dialog" aria-controls="project-narrative">Read narrative</button>'
+    ? ' <button type="button" class="narrative-trigger requires-js" data-narrative aria-haspopup="dialog" aria-controls="project-narrative">' + t(language, 'Read narrative', '阅读项目叙事') + '</button>'
     : '';
   return {
     id,
@@ -429,10 +485,10 @@ function detailRow(label, value) {
   return '        <div><dt>' + escape(label) + '</dt><dd>' + escape(value) + '</dd></div>';
 }
 
-function projectInformation(project) {
+function projectInformation(project, language) {
   const basicDetails = [
-    { label: 'Location', value: project.location },
-    { label: 'Year', value: project.year },
+    { label: t(language, 'Location', '地点'), value: project.location },
+    { label: t(language, 'Year', '年份'), value: project.year },
   ].filter(({ value }) => value);
   const credits = (project.credits ?? []).filter(({ label }) => (
     !basicDetails.some((detail) => detail.label.toLowerCase() === label.toLowerCase())
@@ -446,16 +502,16 @@ function projectInformation(project) {
     '      <dl class="project-credits">',
     ...[...basicDetails, ...credits].map(({ label, value }) => detailRow(label, value)),
     '      </dl>',
-    awards.length ? '      <div class="project-awards"><h3>Recognition</h3><ul>\n' + awards.join('\n') + '\n      </ul></div>' : '',
+    awards.length ? '      <div class="project-awards"><h3>' + t(language, 'Recognition', '荣誉') + '</h3><ul>\n' + awards.join('\n') + '\n      </ul></div>' : '',
   ].filter(Boolean).join('\n');
 }
 
-function projectStorySlide(project) {
+function projectStorySlide(project, language) {
   const narrative = project.narrative;
   const aliases = 'slide-2 statement-title' + (project.slug === 'leaving-traces' ? ' project-introduction' : '');
   return {
     id: 'story',
-    label: 'Project statement',
+    label: t(language, 'Project statement', '项目说明'),
     html: [
       '    <section class="story-slide" id="story" data-slide data-slide-aliases="' + aliases + '" aria-labelledby="statement-title">',
       '      <div class="story-content">',
@@ -463,7 +519,7 @@ function projectStorySlide(project) {
       paragraphs(project.story?.length ? project.story : [project.summary]),
       narrative?.paragraphs?.length ? [
         '        <details class="story-narrative">',
-        '          <summary>' + escape(narrative.title || 'Read the full narrative') + '</summary>',
+        '          <summary>' + escape(narrative.title || t(language, 'Read the full narrative', '阅读完整项目叙事')) + '</summary>',
         paragraphs(narrative.paragraphs),
         '        </details>',
       ].join('\n') : '',
@@ -473,14 +529,14 @@ function projectStorySlide(project) {
   };
 }
 
-function projectNarrativeDialog(narrative) {
+function projectNarrativeDialog(narrative, language) {
   if (!narrative?.paragraphs?.length) return '';
   return [
     '  <dialog class="narrative-dialog" id="project-narrative" aria-labelledby="narrative-title">',
     '    <div class="narrative-panel">',
-    '      <form method="dialog" class="info-close"><button type="submit" aria-label="Close narrative">×</button></form>',
+    '      <form method="dialog" class="info-close"><button type="submit" aria-label="' + t(language, 'Close narrative', '关闭项目叙事') + '">×</button></form>',
     '      <article class="story-content">',
-    '        <h2 id="narrative-title">' + escape(narrative.title || 'Project narrative') + '</h2>',
+    '        <h2 id="narrative-title">' + escape(narrative.title || t(language, 'Project narrative', '项目叙事')) + '</h2>',
     paragraphs(narrative.paragraphs),
     '      </article>',
     '    </div>',
@@ -488,7 +544,7 @@ function projectNarrativeDialog(narrative) {
   ].join('\n');
 }
 
-function projectBookSlide(project, drawings) {
+function projectBookSlide(project, drawings, language) {
   const { book } = project;
   const start = project.slides.findIndex(({ file }) => file === book.front);
   const end = project.slides.findIndex(({ file }) => file === book.back);
@@ -507,7 +563,7 @@ function projectBookSlide(project, drawings) {
       ...pages.map(({ file, label, alt }, index) => {
         const kind = index === 0 ? 'cover' : index === pages.length - 1 ? 'backcover' : 'spread';
         const width = kind === 'spread' ? book.spreadWidth : book.pageWidth;
-        return '        <li><a href="../../' + projectMedia(project, file) + '" data-book-kind="' + kind +
+        return '        <li><a href="' + assetPrefix('../../', language) + projectMedia(project, file) + '" data-book-kind="' + kind +
           '" data-book-width="' + width + '" data-book-height="' + book.height + '" data-book-alt="' + escape(alt) + '">' + escape(label || alt) + '</a></li>';
       }),
       '      </ol>',
@@ -517,11 +573,11 @@ function projectBookSlide(project, drawings) {
   return [slide, ...drawings.slice(0, start), ...drawings.slice(end + 1)];
 }
 
-function projectPage(project) {
-  const illustrations = project.slides.map((slide, index) => projectDrawing(project, slide, index));
-  const [lead, ...drawings] = project.book ? projectBookSlide(project, illustrations) : illustrations;
-  const slides = [lead, projectStorySlide(project), ...drawings];
-  const info = projectInformation(project);
+function projectPage(project, language) {
+  const illustrations = project.slides.map((slide, index) => projectDrawing(project, slide, index, language));
+  const [lead, ...drawings] = project.book ? projectBookSlide(project, illustrations, language) : illustrations;
+  const slides = [lead, projectStorySlide(project, language), ...drawings];
+  const info = projectInformation(project, language);
   const cover = projectCover(project);
   const body = [
     '<main id="main-content" class="project-page" data-gallery>',
@@ -534,16 +590,17 @@ function projectPage(project) {
     '  </section>',
     '  <div class="project-slides">',
     ...slides.map(({ html }) => html),
-    '    <div class="gallery-arrows requires-js" data-gallery-arrows role="group" aria-label="Slide controls">',
-    '      <button type="button" data-prev aria-label="Previous slide"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="m11 3-7 7 7 7"/></svg></button>',
-    '      <button type="button" data-next aria-label="Next slide"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="m5 3 7 7-7 7"/></svg></button>',
+    '    <div class="gallery-arrows requires-js" data-gallery-arrows role="group" aria-label="' + t(language, 'Slide controls', '幻灯片控制') + '">',
+    '      <button type="button" data-prev aria-label="' + t(language, 'Previous slide', '上一张') + '"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="m11 3-7 7 7 7"/></svg></button>',
+    '      <button type="button" data-next aria-label="' + t(language, 'Next slide', '下一张') + '"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="m5 3 7 7-7 7"/></svg></button>',
     '    </div>',
     '  </div>',
-    '  <nav class="slide-navigation" aria-label="Project slides">',
-    ...slides.map(({ id, label }, index) => (
-      '    <a class="slide-dot" href="#' + id + '" data-slide-link aria-label="Slide ' + (index + 1) + ' of ' +
-      slides.length + ': ' + escape(label) + '"><span aria-hidden="true"></span></a>'
-    )),
+    '  <nav class="slide-navigation" aria-label="' + t(language, 'Project slides', '项目幻灯片') + '">',
+    ...slides.map(({ id, label }, index) => {
+      const position = t(language, 'Slide ' + (index + 1) + ' of ' + slides.length + ': ', '第 ' + (index + 1) + ' 张，共 ' + slides.length + ' 张：');
+      return '    <a class="slide-dot" href="#' + id + '" data-slide-link aria-label="' +
+        position + escape(label) + '"><span aria-hidden="true"></span></a>';
+    }),
     '  </nav>',
     '  <footer class="project-footer requires-js">',
     '    <div class="project-caption">',
@@ -553,23 +610,24 @@ function projectPage(project) {
     '  </footer>',
     '  <dialog id="project-info" class="project-info" aria-labelledby="project-info-title">',
     '    <div class="intro-panel">',
-    '      <form method="dialog" class="info-close"><button type="submit" aria-label="Close introduction" autofocus>×</button></form>',
+    '      <form method="dialog" class="info-close"><button type="submit" aria-label="' + t(language, 'Close introduction', '关闭项目简介') + '" autofocus>×</button></form>',
     '      <div class="intro-inner">',
     '        <div class="intro-heading">',
     '          <h2 id="project-info-title">' + escape(project.title) + '</h2>',
     project.subtitle ? '          <p class="project-discipline">' + escape(project.subtitle) + '</p>' : '',
     '        </div>',
     info,
-    '        <form method="dialog" class="enter-project"><button type="submit">View project <span aria-hidden="true">↓</span></button></form>',
+    '        <form method="dialog" class="enter-project"><button type="submit">' + t(language, 'View project', '查看项目') + ' <span aria-hidden="true">↓</span></button></form>',
     '      </div>',
     '    </div>',
     '  </dialog>',
-    projectNarrativeDialog(project.narrative),
+    projectNarrativeDialog(project.narrative, language),
     '</main>',
   ].filter(Boolean).join('\n');
   return layout({
-    title: project.title + ' | ' + name,
+    title: project.title + ' | ' + siteName(language),
     description: project.summary,
+    language,
     prefix: '../../',
     route: 'work/' + project.slug + '/',
     socialImage: { url: new URL(cover.src, siteUrl).href, alt: cover.alt },
@@ -578,39 +636,42 @@ function projectPage(project) {
   });
 }
 
-function notFoundPage() {
+function notFoundPage(language) {
+  const title = t(language, 'Page not found', '页面未找到');
   return layout({
-    title: 'Page not found | ' + name,
-    description: 'This page could not be found.',
-    prefix: '/',
+    title: title + ' | ' + siteName(language),
+    description: t(language, 'This page could not be found.', '找不到该页面。'),
+    prefix: '/' + languagePath(language),
+    language,
     notFound: true,
     body: [
       '<main id="main-content" class="press-page not-found">',
       '  <div class="press-intro">',
-      '    <h1>Page not found</h1>',
-      '    <p><a href="/projects/">Return to projects</a></p>',
+      '    <h1>' + title + '</h1>',
+      '    <p><a href="/' + languagePath(language) + 'projects/">' + t(language, 'Return to projects', '返回项目列表') + '</a></p>',
       '  </div>',
       '</main>',
     ].join('\n'),
   });
 }
 
-function awardRow({ award, project }, year) {
+function awardRow({ award, project }, year, language) {
   const url = safeUrl(award.url);
   const summary = award.summary ?? award.distinction ?? '';
   const projectPath = project ? '../work/' + localPath(project.slug) + '/' : '';
-  const linkedTitle = project && [project.title, project.title.split(':')[0]]
-    .find((title) => summary.startsWith(title + ' '));
+  const linkedTitle = project && t(language,
+    [project.title, project.title.split(':')[0]].find((title) => summary.startsWith(title + ' ')),
+    ['《' + project.title + '》', project.title].find((title) => summary.startsWith(title)));
   const description = linkedTitle
     ? '<a class="project-link" href="' + projectPath + '">' + escape(linkedTitle) + '</a>' +
       escape(summary.slice(linkedTitle.length))
     : escape(summary);
   const yearLabel = year === 'Undated'
-    ? '<span class="about-meta">Undated</span>'
+    ? '<span class="about-meta">' + t(language, 'Undated', '日期未注明') + '</span>'
     : '<time class="about-meta" datetime="' + year + '">' + year + '</time>';
   const official = url
     ? '<a class="award-organization" href="' + url + '">' +
-      escape(award.organization || 'Official award page') + '</a>'
+      escape(award.organization || t(language, 'Official award page', '奖项官方页面')) + '</a>'
     : award.organization ? '<span class="award-organization">' + escape(award.organization) + '</span>' : '';
   const links = (award.announcements ?? []).map(({ label, url }) => (
     '              <li><a href="' + safeUrl(url) + '">' + escape(label) + '</a></li>'
@@ -631,55 +692,56 @@ function awardRow({ award, project }, year) {
   ].filter(Boolean).join('\n');
 }
 
-function aboutAwards() {
+function aboutAwards(language, awardsByYear) {
   const sections = [...awardsByYear.entries()].sort(([a], [b]) => {
     if (a === 'Undated') return 1;
     if (b === 'Undated') return -1;
     return Number(b) - Number(a);
   }).map(([year, entries]) => [
-    '    <section class="about-award-year" id="awards-' + year + '" aria-label="' + year + ' recognition">',
+    '    <section class="about-award-year" id="awards-' + year + '" aria-label="' + t(language, year + ' recognition', year === 'Undated' ? '日期未注明的荣誉' : year + ' 年荣誉') + '">',
     '      <ul class="award-entries">',
-    ...entries.map((entry) => awardRow(entry, year)),
+    ...entries.map((entry) => awardRow(entry, year, language)),
     '      </ul>',
     '    </section>',
   ].join('\n'));
   return [
     '  <section class="about-section about-awards" id="recognition" aria-labelledby="awards">',
-    '    <h2 class="section-label" id="awards" data-about-reveal>Recognition</h2>',
+    '    <h2 class="section-label" id="awards" data-about-reveal>' + t(language, 'Recognition', '荣誉') + '</h2>',
     '    <div class="about-award-years">',
-    sections.length ? sections.join('\n') : '      <p>No awards are listed.</p>',
+    sections.length ? sections.join('\n') : '      <p>' + t(language, 'No awards are listed.', '暂无荣誉记录。') + '</p>',
     '    </div>',
     '  </section>',
   ].join('\n');
 }
 
-function awardsRedirectPage() {
+function awardsRedirectPage(language) {
   return [
     '<!doctype html>',
-    '<html lang="en">',
+    '<html lang="' + language + '">',
     '<head>',
     '  <meta charset="utf-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1">',
     '  <meta name="robots" content="noindex">',
-    '  <link rel="canonical" href="' + new URL('about/', siteUrl).href + '">',
-    '  <title>Awards | ' + name + '</title>',
+    '  <link rel="canonical" href="' + new URL(languagePath(language) + 'about/', siteUrl).href + '">',
+    '  <title>' + t(language, 'Awards', '荣誉') + ' | ' + siteName(language) + '</title>',
     '  <script>',
     '    const awardYear = /^#awards-(?:[0-9]{4}|Undated)$/.test(location.hash);',
     '    location.replace("../about/" + (awardYear ? location.hash : "#awards"));',
     '  </script>',
     '  <noscript><meta http-equiv="refresh" content="0;url=../about/#awards"></noscript>',
     '</head>',
-    '<body><p><a href="../about/#awards">Awards &amp; Official Announcements</a></p></body>',
+    '<body><p><a href="../about/#awards">' + t(language, 'Awards &amp; Official Announcements', '荣誉与官方公告') + '</a></p></body>',
     '</html>',
     '',
   ].join('\n');
 }
 
-function pressDate(entry) {
+function pressDate(entry, language) {
+  const locale = t(language, 'en-US', 'zh-CN');
   const date = entry.date || entry.year;
   if (!date) return '';
   if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    const formatter = new Intl.DateTimeFormat('en-US', {
+    const formatter = new Intl.DateTimeFormat(locale, {
       timeZone: 'UTC',
       month: 'short',
       day: 'numeric',
@@ -689,14 +751,14 @@ function pressDate(entry) {
     return '<time datetime="' + escape(date) + '">' + escape(formatter.format(new Date(date))) + '</time>';
   }
   if (/^\d{4}-\d{2}$/.test(date)) {
-    const formatted = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', year: 'numeric' }).format(new Date(date + '-01'));
+    const formatted = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', month: 'short', year: 'numeric' }).format(new Date(date + '-01'));
     return '<time datetime="' + escape(date) + '">' + escape(formatted) + '</time>';
   }
-  return escape(date);
+  return escape(/^\d{4}$/.test(date) ? t(language, date, date + '年') : date);
 }
 
-function pressEntry(entry) {
-  const date = pressDate(entry);
+function pressEntry(entry, language) {
+  const date = pressDate(entry, language);
   const dateNote = entry.dateNote ? '<span class="coverage-date-note">' + escape(entry.dateNote) + '</span>' : '';
   const url = safeUrl(entry.url);
   if (!url) throw new Error('Press entries require a source URL: ' + entry.title);
@@ -719,14 +781,16 @@ function pressFilter(id, label, fallback, options) {
     '        <span class="press-filter-control">',
     '          <select id="' + id + '">',
     '            <option value="">' + fallback + '</option>',
-    ...options.map((option) => '            <option value="' + escape(option) + '">' + escape(option) + '</option>'),
+    ...options.map(([value, text]) => '            <option value="' + escape(value) + '">' + escape(text) + '</option>'),
     '          </select>',
     '        </span>',
     '      </label>',
   ];
 }
 
-function pressPage() {
+function pressPage(language, press) {
+  const name = siteName(language);
+  const yearLabel = (year) => t(language, year, year === 'Undated' ? '日期未注明' : year + '年');
   const years = new Map();
   const publishers = new Set();
   for (const entry of press) {
@@ -738,51 +802,55 @@ function pressPage() {
   const body = [
     '<main id="main-content" class="press-page archive-page" data-press-index>',
     '  <header class="archive-heading press-heading">',
-    '    <h1>Press</h1>',
-    '    <div class="press-filters" data-press-filters role="group" aria-label="Filter the press archive" hidden>',
-    ...pressFilter('press-year', 'Year', 'All years', [...years.keys()]),
-    ...pressFilter('press-publisher', 'Publisher', 'All publishers', [...publishers].sort((a, b) => a.localeCompare(b, 'en'))),
+    '    <h1>' + t(language, 'Press', '报道') + '</h1>',
+    '    <div class="press-filters" data-press-filters role="group" aria-label="' + t(language, 'Filter the press archive', '筛选报道') + '" hidden>',
+    ...pressFilter('press-year', t(language, 'Year', '年份'), t(language, 'All years', '所有年份'), [...years.keys()].map((year) => [year, yearLabel(year)])),
+    ...pressFilter('press-publisher', t(language, 'Publisher', '发布机构'), t(language, 'All publishers', '所有发布机构'),
+      [...publishers].sort((a, b) => a.localeCompare(b, language)).map((publisher) => [publisher, publisher])),
     '    </div>',
     '  </header>',
     '  <p class="sr-only" data-press-status role="status"></p>',
-    '  <p class="press-empty" data-press-empty hidden>No press entries match these filters.</p>',
+    '  <p class="press-empty" data-press-empty hidden>' + t(language, 'No press entries match these filters.', '没有符合筛选条件的报道。') + '</p>',
     ...Array.from(years, ([year, entries]) => [
       '  <section class="press-group" data-press-year="' + escape(year) + '" aria-labelledby="press-' + escape(year) + '">',
-      '    <h2 class="section-label" id="press-' + escape(year) + '">' + escape(year) + '</h2>',
+      '    <h2 class="section-label" id="press-' + escape(year) + '">' + escape(yearLabel(year)) + '</h2>',
       '    <ul class="press-list">',
-      ...entries.map(pressEntry),
+      ...entries.map((entry) => pressEntry(entry, language)),
       '    </ul>',
       '  </section>',
     ].join('\n')),
     '</main>',
   ].join('\n');
   return layout({
-    title: 'Press | ' + name,
-    description: 'Press, publications, and official coverage featuring landscape work by ' + name + '.',
+    title: t(language, 'Press', '报道') + ' | ' + name,
+    description: t(language, 'Press, publications, and official coverage featuring landscape work by ' + name + '.', '收录胡婕雯景观设计作品的媒体报道、出版物与官方公告。'),
+    language,
     prefix: '../',
     route: 'press/',
     body,
   });
 }
 
-function contactPage() {
+function contactPage(language) {
+  const name = siteName(language);
   const email = 'jiewen.hu@hotmail.com';
   const instagram = 'jiewenhu59';
   const linkedIn = safeUrl('https://www.linkedin.com/in/jiewen-hu-3b416222b/');
   const body = [
     '<main id="main-content" class="contact-page editorial-shell">',
-    '  <h1>Contact</h1>',
+    '  <h1>' + t(language, 'Contact', '联系') + '</h1>',
     '  <dl class="contact-links">',
-    '    <div><dt>Email</dt><dd><a href="mailto:' + escape(email) + '">' + escape(email) + '</a></dd></div>',
+    '    <div><dt>' + t(language, 'Email', '电子邮箱') + '</dt><dd><a href="mailto:' + escape(email) + '">' + escape(email) + '</a></dd></div>',
     '    <div><dt>Instagram</dt><dd><a href="' + safeUrl('https://www.instagram.com/' + instagram + '/') + '">@' + escape(instagram) + '</a></dd></div>',
     '    <div><dt>LinkedIn</dt><dd><a href="' + linkedIn + '">' + name + '</a></dd></div>',
     '  </dl>',
-    philadelphiaClock('  '),
+    philadelphiaClock(language, '  '),
     '</main>',
   ].join('\n');
   return layout({
-    title: 'Contact | ' + name,
-    description: 'Professional contact and profile links for ' + name + ', a landscape designer based in Philadelphia.',
+    title: t(language, 'Contact', '联系') + ' | ' + name,
+    description: t(language, 'Professional contact and profile links for ' + name + ', a landscape designer based in Philadelphia.', '费城景观设计师胡婕雯的联系信息和社交账号。'),
+    language,
     prefix: '../',
     route: 'contact/',
     body,
@@ -794,23 +862,44 @@ function sitemap() {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...paths.map((path) => '  <url><loc>' + escape(new URL(path, siteUrl).href) + '</loc></url>'),
+    ...languages.flatMap((language) => paths.map((path) =>
+      '  <url><loc>' + escape(new URL(languagePath(language) + path, siteUrl).href) + '</loc></url>')),
     '</urlset>',
     '',
   ].join('\n');
 }
 
-const slugs = new Set();
-const awardsByYear = new Map();
+function collectAwards(projects, honors) {
+  const awardsByYear = new Map();
 
-function addAward(award, project) {
-  if (!award.label?.trim() || award.label.trim() === '-') return;
-  const year = [award.year, project?.year].map((value) => String(value ?? '').trim())
-    .find((value) => /^\d{4}$/.test(value)) || 'Undated';
-  if (!awardsByYear.has(year)) awardsByYear.set(year, []);
-  awardsByYear.get(year).push({ award, project });
+  function addAward(award, project) {
+    if (!award.label?.trim() || award.label.trim() === '-') return;
+    const year = [award.year, project?.year].map((value) => String(value ?? '').trim())
+      .find((value) => /^\d{4}$/.test(value)) || 'Undated';
+    if (!awardsByYear.has(year)) awardsByYear.set(year, []);
+    awardsByYear.get(year).push({ award, project });
+  }
+
+  for (const project of projects) {
+    for (const award of project.awards ?? []) addAward(award, project);
+  }
+  for (const honor of honors) addAward(honor);
+  return awardsByYear;
 }
 
+function withTranslation(source, translation) {
+  if (translation === undefined) return source;
+  if (Array.isArray(source) && Array.isArray(translation)) {
+    return source.map((item, index) => withTranslation(item, translation[index]));
+  }
+  if (source && translation && typeof source === 'object' && typeof translation === 'object') {
+    return Object.fromEntries(Object.keys({ ...source, ...translation }).map((key) =>
+      [key, withTranslation(source[key], translation[key])]));
+  }
+  return translation;
+}
+
+const slugs = new Set();
 for (const project of projects) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) || slugs.has(project.slug)) {
     throw new Error('Missing, invalid or duplicate project slug: ' + project.slug);
@@ -819,9 +908,7 @@ for (const project of projects) {
     throw new Error('Expected a title and at least one slide for ' + project.slug);
   }
   slugs.add(project.slug);
-  for (const award of project.awards ?? []) addAward(award, project);
 }
-for (const honor of honors) addAward(honor);
 const press = pressRecords
   .map((entry) => ({ ...entry, publisher: String(entry.publisher ?? '').trim() }))
   .sort((a, b) => String(b.date ?? b.year ?? '').localeCompare(String(a.date ?? a.year ?? '')));
@@ -832,17 +919,32 @@ async function writePage(path, html) {
   await writeFile(destination, html, 'utf8');
 }
 
+function writeLocale(language) {
+  const localePrefix = languagePath(language);
+  const localizedProjects = language === 'en' ? projects
+    : projects.map((project) => withTranslation(project, projectTranslations[project.slug]));
+  const localizedPress = language === 'en' ? press
+    : press.map((entry) => withTranslation(entry, pressTranslations[entry.url]));
+  const localizedHonors = language === 'en' ? honors
+    : honors.map((honor) => withTranslation(honor, honorTranslations[honor.url]));
+  const awardsByYear = collectAwards(localizedProjects, localizedHonors);
+  const write = (path, html) => writePage(localePrefix + path, html);
+  return [
+    write('index.html', homePage(language, localizedProjects)),
+    write('projects/index.html', projectsPage(language, localizedProjects)),
+    write('about/index.html', aboutPage(language, awardsByYear)),
+    write('contact/index.html', contactPage(language)),
+    write('awards/index.html', awardsRedirectPage(language)),
+    ...(press.length ? [write('press/index.html', pressPage(language, localizedPress))] : []),
+    ...localizedProjects.map((project) => write('work/' + project.slug + '/index.html', projectPage(project, language))),
+    write('404.html', notFoundPage(language)),
+  ];
+}
+
 await Promise.all([
-  writePage('index.html', homePage()),
-  writePage('projects/index.html', projectsPage()),
-  writePage('about/index.html', aboutPage()),
-  writePage('contact/index.html', contactPage()),
-  writePage('awards/index.html', awardsRedirectPage()),
-  ...(press.length ? [writePage('press/index.html', pressPage())] : []),
-  ...projects.map((project) => writePage('work/' + project.slug + '/index.html', projectPage(project))),
-  writePage('404.html', notFoundPage()),
+  ...languages.flatMap(writeLocale),
   writePage('sitemap.xml', sitemap()),
   writePage('archive-version.json', JSON.stringify(archiveVersions, null, 2) + '\n'),
 ]);
 
-console.log('Built ' + (projects.length + 6 + Number(press.length > 0)) + ' HTML pages and sitemap.');
+console.log('Built ' + (languages.length * (projects.length + 6 + Number(press.length > 0))) + ' HTML pages and sitemap.');

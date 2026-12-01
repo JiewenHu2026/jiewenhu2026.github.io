@@ -1,6 +1,20 @@
 (function () {
   'use strict';
 
+  const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang);
+  const text = chinese ? {
+    comic: '项目书册', page: '书册页面', spread: '跨页', previous: '上一跨页', next: '下一跨页',
+    fullScreen: '全屏阅读', exitFullScreen: '退出全屏', controls: '阅读控制', progress: '阅读进度',
+    zoomOut: '缩小', zoomIn: '放大', zoom: '阅读缩放', showThumbnails: '显示缩略图',
+    hideThumbnails: '隐藏缩略图', loading: '正在加载书册…', retry: '重试',
+    pageError: '此页未能加载，请重试。', bookError: '书册未能加载，请重试。',
+  } : {
+    comic: 'Comic', page: 'Comic page', spread: 'Spread', previous: 'Previous spread', next: 'Next spread',
+    fullScreen: 'Full screen', exitFullScreen: 'Exit full screen', controls: 'Book controls', progress: 'Reading progress',
+    zoomOut: 'Zoom out', zoomIn: 'Zoom in', zoom: 'Book zoom', showThumbnails: 'Show thumbnails',
+    hideThumbnails: 'Hide thumbnails', loading: 'Loading book…', retry: 'Try again',
+    pageError: 'This page could not load. Please try again.', bookError: 'The book could not load. Please try again.',
+  };
   let readerCount = 0;
   const icons = {
     previous: 'M10 3 5 8l5 5',
@@ -66,6 +80,12 @@
       const count = pages.filter(function (page) { return page.sourceIndex === i; }).length;
       return (count > 1 ? first + '–' + (first + count - 1) : String(first)) + ' / ' + pages.length;
     });
+    const pageSummary = function (i) {
+      return chinese ? '第 ' + pagination[i].split(' / ')[0] + ' 页，共 ' + pages.length + ' 页' : 'pages ' + pagination[i];
+    };
+    const spreadSummary = function (i) {
+      return (sources[i].label || text.spread) + (chinese ? '，' : ', ') + pageSummary(i);
+    };
     const spread = sources.find(function (page) { return page.kind === 'spread' || page.width > page.height; });
     const pageRatio = spread ? spread.width / spread.height / 2 : sources[0].width / sources[0].height;
     const spreadRatio = pageRatio * 2;
@@ -73,7 +93,7 @@
     const root = node('section', 'comic-reader');
     root.id = 'comic-reader-' + (++readerCount);
     root.tabIndex = 0;
-    root.setAttribute('aria-label', (options.title || 'Comic') + ' book');
+    root.setAttribute('aria-label', (options.title || text.comic) + (chinese ? '阅读器' : ' book'));
     root.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight Home End Escape');
     root.dataset.bookPosition = 'front';
     root.dataset.flipState = 'read';
@@ -92,11 +112,12 @@
       if (page.slice) leaf.dataset.slice = page.slice;
       image.loading = page.sourceIndex === 0 ? 'eager' : 'lazy';
       image.src = page.src;
-      image.alt = (page.alt || page.label || 'Comic page') + (page.slice ? ', ' + page.slice + ' page' : '');
+      image.alt = (page.alt || page.label || text.page) + (page.slice
+        ? (chinese ? (page.slice === 'left' ? '（左页）' : '（右页）') : ', ' + page.slice + ' page') : '');
       image.draggable = false;
       image.decoding = 'async';
       image.addEventListener('error', function () {
-        if (page.sourceIndex === index && !destroyed) showError('This page could not load. Please try again.');
+        if (page.sourceIndex === index && !destroyed) showError(text.pageError);
       });
       art.appendChild(image);
       leaf.appendChild(art);
@@ -105,37 +126,37 @@
     });
 
     const controls = node('div', 'comic-reader-controls');
-    const previous = iconButton('comic-reader-previous', 'Previous spread', 'previous');
-    const next = iconButton('comic-reader-next', 'Next spread', 'next');
-    const expand = iconButton('comic-reader-expand', 'Full screen', 'expand');
+    const previous = iconButton('comic-reader-previous', text.previous, 'previous');
+    const next = iconButton('comic-reader-next', text.next, 'next');
+    const expand = iconButton('comic-reader-expand', text.fullScreen, 'expand');
     expand.setAttribute('aria-expanded', 'false');
     controls.append(previous, next);
     const toolbar = node('div', 'comic-reader-toolbar');
     toolbar.setAttribute('role', 'group');
-    toolbar.setAttribute('aria-label', 'Book controls');
+    toolbar.setAttribute('aria-label', text.controls);
     const progress = node('input', 'comic-reader-progress');
     progress.type = 'range';
     progress.min = '0';
     progress.max = String(sources.length - 1);
     progress.step = '1';
     progress.value = '0';
-    progress.setAttribute('aria-label', 'Reading progress');
+    progress.setAttribute('aria-label', text.progress);
     progress.setAttribute('aria-controls', book.id);
     const toolbarRow = node('div', 'comic-reader-toolbar-row');
     const counter = node('span', 'comic-reader-counter', pagination[0]);
     const zoomGroup = node('div', 'comic-reader-zoom');
-    const zoomOut = iconButton('comic-reader-zoom-out', 'Zoom out', 'minus');
-    const zoomIn = iconButton('comic-reader-zoom-in', 'Zoom in', 'plus');
+    const zoomOut = iconButton('comic-reader-zoom-out', text.zoomOut, 'minus');
+    const zoomIn = iconButton('comic-reader-zoom-in', text.zoomIn, 'plus');
     const zoomRange = node('input', 'comic-reader-zoom-range');
     zoomRange.type = 'range';
     zoomRange.min = '1';
     zoomRange.max = '2.5';
     zoomRange.step = '.05';
     zoomRange.value = '1';
-    zoomRange.setAttribute('aria-label', 'Book zoom');
+    zoomRange.setAttribute('aria-label', text.zoom);
     zoomRange.setAttribute('aria-valuetext', '100%');
     zoomGroup.append(zoomOut, zoomRange, zoomIn);
-    const thumbnails = iconButton('comic-reader-thumbnails', 'Show thumbnails', 'grid');
+    const thumbnails = iconButton('comic-reader-thumbnails', text.showThumbnails, 'grid');
     const thumbnailPanel = node('div', 'comic-reader-thumbnail-panel');
     thumbnailPanel.id = root.id + '-thumbnails';
     thumbnailPanel.hidden = true;
@@ -145,7 +166,7 @@
       const button = node('button', 'comic-reader-thumbnail');
       const image = node('img');
       button.type = 'button';
-      button.setAttribute('aria-label', (source.label || 'Spread') + ', pages ' + pagination[i]);
+      button.setAttribute('aria-label', spreadSummary(i));
       image.src = source.src;
       image.alt = '';
       image.loading = 'lazy';
@@ -163,10 +184,10 @@
     toolbarTools.append(thumbnails, expand);
     toolbarRow.append(counter, zoomGroup, toolbarTools);
     toolbar.append(progress, toolbarRow);
-    const loading = node('div', 'comic-reader-loading', 'Loading book…');
+    const loading = node('div', 'comic-reader-loading', text.loading);
     const error = node('div', 'comic-reader-error');
     const errorText = node('p');
-    const retry = node('button', 'comic-reader-retry', 'Try again');
+    const retry = node('button', 'comic-reader-retry', text.retry);
     retry.type = 'button';
     error.append(errorText, retry);
     error.hidden = true;
@@ -292,7 +313,7 @@
       next.disabled = busy || index === sources.length - 1;
       progress.disabled = busy;
       progress.value = String(index);
-      progress.setAttribute('aria-valuetext', 'Pages ' + pagination[index]);
+      progress.setAttribute('aria-valuetext', chinese ? pageSummary(index) : 'Pages ' + pagination[index]);
       progress.style.setProperty('--progress', (index / (sources.length - 1) * 100) + '%');
       counter.textContent = pagination[index];
       zoomOut.disabled = busy || zoom <= 1;
@@ -306,13 +327,13 @@
       });
       const visible = physical === 0 || physical === pages.length - 1 ? [physical] : [physical, physical + 1];
       leaves.forEach(function (leaf, i) { leaf.setAttribute('aria-hidden', String(!visible.includes(i))); });
-      status.textContent = (sources[index].label || 'Spread') + ', pages ' + pagination[index];
+      status.textContent = spreadSummary(index);
       if (!busy && fitPending) fitBook();
       [index, index - 1, index + 1].filter(function (i) { return i >= 0 && i < sources.length; }).forEach(function (i) {
         loadImage(sources[i]).then(function () {
           if (!destroyed && i === index) error.hidden = true;
         }).catch(function () {
-          if (!destroyed && i === index) showError('This page could not load. Please try again.');
+          if (!destroyed && i === index) showError(text.pageError);
         });
       });
     }
@@ -341,7 +362,7 @@
       const open = active === undefined ? thumbnailPanel.hidden : active;
       thumbnailPanel.hidden = !open;
       thumbnails.setAttribute('aria-expanded', String(open));
-      thumbnails.setAttribute('aria-label', open ? 'Hide thumbnails' : 'Show thumbnails');
+      thumbnails.setAttribute('aria-label', open ? text.hideThumbnails : text.showThumbnails);
       fitBook();
     }
 
@@ -375,7 +396,7 @@
         if (savedFocus && savedFocus.isConnected) savedFocus.focus();
       }
       expand.setAttribute('aria-expanded', String(active));
-      expand.setAttribute('aria-label', active ? 'Exit full screen' : 'Full screen');
+      expand.setAttribute('aria-label', active ? text.exitFullScreen : text.fullScreen);
       setIcon(expand, active ? 'close' : 'expand');
       layoutSize = '';
       centerPending = true;
@@ -447,7 +468,7 @@
         updateBook();
         return true;
       } catch (failure) {
-        if (!destroyed) showError('The book could not load. Please try again.');
+        if (!destroyed) showError(text.bookError);
         return false;
       }
     }
@@ -465,7 +486,7 @@
         loading.hidden = true;
         flip.update();
       } catch (failure) {
-        if (!destroyed) showError('This page could not load. Please try again.');
+        if (!destroyed) showError(text.pageError);
       }
     }
 

@@ -9,17 +9,19 @@
   const navigationParameter = '__archive_nav';
   const refreshParameter = '__archive_refresh';
   const manifestUrl = new URL('archive-version.json', siteRoot);
-  const pagePaths = new Set(['', 'projects/', 'press/', 'about/', 'contact/', 'awards/'].flatMap((route) => {
-    const path = new URL(route, siteRoot).pathname;
-    return [path, path.slice(0, -1), path + 'index.html'];
-  }));
-  const workPath = new URL('work/', siteRoot).pathname;
+  const localePrefixes = ['', 'zh/'];
+  const pagePaths = new Set(localePrefixes.flatMap((prefix) =>
+    ['', 'projects/', 'press/', 'about/', 'contact/', 'awards/'].flatMap((route) => {
+      const path = new URL(prefix + route, siteRoot).pathname;
+      return [path, path.slice(0, -1), path + 'index.html'];
+    })));
+  const workPaths = localePrefixes.map((prefix) => new URL(prefix + 'work/', siteRoot).pathname);
 
   function isSitePage(url) {
     if (url.origin !== siteRoot.origin) return false;
     if (pagePaths.has(url.pathname)) return true;
-    return url.pathname.startsWith(workPath) &&
-      /^[a-z0-9-]+(?:\/(?:index\.html)?)?$/.test(url.pathname.slice(workPath.length));
+    return workPaths.some((workPath) => url.pathname.startsWith(workPath) &&
+      /^[a-z0-9-]+(?:\/(?:index\.html)?)?$/.test(url.pathname.slice(workPath.length)));
   }
 
   function nonce() {

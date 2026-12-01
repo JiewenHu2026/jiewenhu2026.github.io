@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const chinese = /^zh(?:-|$)/i.test(document.documentElement.lang);
   const TIME_ZONE = 'America/New_York';
   const LATITUDE = 39.9526;
   const LONGITUDE = -75.1652;
@@ -19,7 +20,7 @@
       timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit',
       hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
     });
-    timeFormatter = new Intl.DateTimeFormat('en-US', {
+    timeFormatter = new Intl.DateTimeFormat(chinese ? 'zh-CN' : 'en-US', {
       timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', hour12: true
     });
   } catch {
@@ -121,8 +122,10 @@
     const time = clock?.querySelector('time');
     if (time) {
       const pad = (value) => String(value).padStart(2, '0');
+      const period = chinese ? (local.hour < 12 ? '上午' : '下午') : (local.hour < 12 ? 'AM' : 'PM');
+      const fallback = `${local.hour % 12 || 12}:${pad(local.minute)}`;
       const label = timeFormatter ? timeFormatter.format(now)
-        : `${local.hour % 12 || 12}:${pad(local.minute)} ${local.hour < 12 ? 'AM' : 'PM'}`;
+        : chinese ? `${period}${fallback}` : `${fallback} ${period}`;
       // Keep the real instant in machine-readable UTC. Updating text only when
       // changed avoids unnecessary announcements; markup should use aria-live=off.
       if (time.textContent !== label) time.textContent = label;
