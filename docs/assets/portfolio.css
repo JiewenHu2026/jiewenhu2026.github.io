@@ -470,17 +470,25 @@
   }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 420px) {
+  :root {
+    --site-header-height: 72px;
+  }
+
   .site-header {
-    gap: 6px;
-    padding-inline: 9px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
   }
 
-  .site-header > a.wordmark {
-    letter-spacing: .025em;
+  .site-header > .wordmark {
+    align-self: flex-start;
   }
 
-  .site-header .site-navigation {
+  .site-header > .site-navigation,
+  .project-body .site-header > .site-navigation {
+    justify-content: space-between;
     gap: 4px;
   }
 

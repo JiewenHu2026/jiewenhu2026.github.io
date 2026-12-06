@@ -164,6 +164,7 @@ function siteHeader(prefix, route, language) {
     [home, t(language, 'Home', '首页'), ''],
     [prefix + 'projects/', t(language, 'Projects', '项目'), 'projects/'],
     ...(press.length ? [[prefix + 'press/', t(language, 'Press', '报道'), 'press/']] : []),
+    [prefix + 'notes/', t(language, 'Notes', '随笔'), 'notes/'],
     [prefix + 'about/', t(language, 'About', '关于'), 'about/'],
     [prefix + 'contact/', t(language, 'Contact', '联系'), 'contact/'],
   ];
@@ -851,6 +852,24 @@ function pressPage(language, press) {
   });
 }
 
+function notesPage(language) {
+  const heading = t(language, 'Notes', '随笔');
+  const body = [
+    '<main id="main-content" class="archive-page">',
+    '  <header class="archive-heading"><h1>' + heading + '</h1></header>',
+    '  <p>' + t(language, 'No notes yet.', '暂无随笔。') + '</p>',
+    '</main>',
+  ].join('\n');
+  return layout({
+    title: heading + ' | ' + siteName(language),
+    description: t(language, 'Notes by Jiewen Hu.', '胡婕雯的随笔。'),
+    language,
+    prefix: '../',
+    route: 'notes/',
+    body,
+  });
+}
+
 function contactPage(language) {
   const name = siteName(language);
   const email = 'jiewen.hu@hotmail.com';
@@ -878,7 +897,7 @@ function contactPage(language) {
 }
 
 function sitemap() {
-  const paths = ['projects/', 'about/', 'contact/', ...(press.length ? ['press/'] : []), ...projects.map(({ slug }) => 'work/' + slug + '/')];
+  const paths = ['projects/', 'notes/', 'about/', 'contact/', ...(press.length ? ['press/'] : []), ...projects.map(({ slug }) => 'work/' + slug + '/')];
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -952,6 +971,7 @@ function writeLocale(language) {
   const write = (path, html) => writePage(localePrefix + path, html);
   return [
     write('projects/index.html', projectsPage(language, localizedProjects)),
+    write('notes/index.html', notesPage(language)),
     write('about/index.html', aboutPage(language, awardsByYear)),
     write('contact/index.html', contactPage(language)),
     write('awards/index.html', awardsRedirectPage(language)),
@@ -969,4 +989,4 @@ await Promise.all([
   writePage('archive-version.json', JSON.stringify(archiveVersions, null, 2) + '\n'),
 ]);
 
-console.log('Built ' + (languages.length * (projects.length + 6 + Number(press.length > 0))) + ' HTML pages and sitemap.');
+console.log('Built ' + (languages.length * (projects.length + 7 + Number(press.length > 0))) + ' HTML pages and sitemap.');

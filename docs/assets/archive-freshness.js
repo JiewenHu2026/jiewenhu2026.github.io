@@ -11,7 +11,7 @@
   const manifestUrl = new URL('archive-version.json', siteRoot);
   const localePrefixes = ['', 'zh/'];
   const pagePaths = new Set(localePrefixes.flatMap((prefix) =>
-    ['', 'projects/', 'press/', 'about/', 'contact/', 'awards/'].flatMap((route) => {
+    ['', 'projects/', 'press/', 'notes/', 'about/', 'contact/', 'awards/'].flatMap((route) => {
       const path = new URL(prefix + route, siteRoot).pathname;
       return [path, path.slice(0, -1), path + 'index.html'];
     })));
