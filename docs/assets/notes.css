@@ -1,0 +1,111 @@
+.site-navigation a[aria-current="location"] {
+  color: var(--accent);
+}
+
+.notes-list {
+  list-style: none;
+  padding-block-end: 4rem;
+}
+
+.notes-list li {
+  display: grid;
+  grid-template-columns: minmax(8rem, .25fr) 1fr;
+  gap: .5rem 1.5rem;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.notes-list time,
+.notes-list p,
+.note-article time,
+.note-article figcaption {
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.notes-list h2 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.notes-list a:hover {
+  color: var(--accent);
+}
+
+.notes-list h2 + p {
+  margin-block-start: .5rem;
+}
+
+.note-article {
+  padding-block: clamp(50px, 8vw, 112px) 5rem;
+}
+
+.note-article > :not(figure) {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.note-article h1 {
+  font: 400 clamp(2rem, 4vw, 3.25rem)/1.13 var(--serif);
+  text-wrap: balance;
+}
+
+.note-article header {
+  margin-block-end: 2.5rem;
+}
+
+.note-article header .note-byline {
+  margin-block: 1rem .25rem;
+  font-size: .9375rem;
+}
+
+.note-article h2 {
+  margin-block: 2.6rem .8rem;
+  font: 600 clamp(1.15rem, 2.5vw, 1.4rem)/1.35 var(--sans);
+}
+
+.note-article > p {
+  font: 400 1rem/1.7 var(--sans);
+}
+
+.note-article > p + p {
+  margin-block-start: 1.15rem;
+}
+
+.note-article figure {
+  margin-block: 1.75rem 2.5rem;
+}
+
+.note-article img {
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  margin-inline: auto;
+}
+
+.note-article figcaption {
+  max-width: 44rem;
+  margin: .75rem auto 0;
+}
+
+.note-article .note-back {
+  margin-block-start: 3rem;
+  font-size: .875rem;
+}
+
+.note-back a {
+  color: var(--accent);
+}
+
+.note-back a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .notes-list li {
+    grid-template-columns: 1fr;
+  }
+}

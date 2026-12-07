@@ -15,13 +15,13 @@
       const path = new URL(prefix + route, siteRoot).pathname;
       return [path, path.slice(0, -1), path + 'index.html'];
     })));
-  const workPaths = localePrefixes.map((prefix) => new URL(prefix + 'work/', siteRoot).pathname);
+  const detailPaths = ['work/', 'zh/work/', 'notes/'].map((route) => new URL(route, siteRoot).pathname);
 
   function isSitePage(url) {
     if (url.origin !== siteRoot.origin) return false;
     if (pagePaths.has(url.pathname)) return true;
-    return workPaths.some((workPath) => url.pathname.startsWith(workPath) &&
-      /^[a-z0-9-]+(?:\/(?:index\.html)?)?$/.test(url.pathname.slice(workPath.length)));
+    return detailPaths.some((path) => url.pathname.startsWith(path) &&
+      /^[a-z0-9-]+(?:\/(?:index\.html)?)?$/.test(url.pathname.slice(path.length)));
   }
 
   function nonce() {

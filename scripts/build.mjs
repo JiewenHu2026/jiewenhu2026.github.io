@@ -36,13 +36,14 @@ function readOptionalContent(name) {
   });
 }
 
-const [projects, pressRecords, honors, projectTranslations, pressTranslations, honorTranslations] = await Promise.all([
+const [projects, pressRecords, honors, projectTranslations, pressTranslations, honorTranslations, noteRecords] = await Promise.all([
   readContent('projects.json'),
   readOptionalContent('press.json'),
   readOptionalContent('honors.json'),
   readContent('projects.zh.json'),
   readContent('press.zh.json'),
   readContent('honors.zh.json'),
+  readOptionalContent('notes.json'),
 ]);
 
 async function readVersionSource(path) {
@@ -64,6 +65,7 @@ const [siteStyles, portfolioStyles, daylightStyles, clockScript, archiveFreshnes
   readVersionSource(join(docs, 'assets', 'about-reveal.js')),
   readVersionSource(join(docs, 'assets', 'press.js')),
 ]);
+const notesStylesVersion = assetVersion(await readVersionSource(join(docs, 'assets', 'notes.css')));
 const siteStylesVersion = assetVersion(siteStyles);
 const portfolioStylesVersion = assetVersion(portfolioStyles);
 const daylightStylesVersion = assetVersion(daylightStyles);
@@ -158,7 +160,7 @@ function cvLink(prefix, language) {
     '" target="_blank" rel="noopener">' + t(language, 'View CV', '查看英文简历') + ' <span aria-hidden="true">↗</span></a>';
 }
 
-function siteHeader(prefix, route, language) {
+function siteHeader(prefix, route, language, alternateRoute) {
   const home = assetPrefix(prefix, language);
   const navigation = [
     [home, t(language, 'Home', '首页'), ''],
@@ -176,11 +178,13 @@ function siteHeader(prefix, route, language) {
     '  <nav class="site-navigation" aria-label="' + t(language, 'Main navigation', '主导航') + '">',
     ...navigation.map(([href, label, path]) => {
       let current = route === path ? ' aria-current="page"' : '';
-      if (path === 'projects/' && route?.startsWith('work/')) current = ' aria-current="location"';
+      const activeProject = path === 'projects/' && route?.startsWith('work/');
+      const activeNote = path === 'notes/' && route?.startsWith(path) && route !== path;
+      if (activeProject || activeNote) current = ' aria-current="location"';
       return '    <a href="' + href + '"' + current + '>' + label + '</a>';
     }),
     ...(route ? [
-      '    <a class="language-switch" href="' + home + languagePath(alternate) + route +
+      '    <a class="language-switch" href="' + home + languagePath(alternate) + alternateRoute +
         '" lang="' + alternate + '" hreflang="' + alternate +
         '" aria-label="' + t(language, '中文', 'English') + '">' + switchLabel + '</a>',
     ] : []),
@@ -204,6 +208,8 @@ function layout({ body, title, description, prefix, route, language, socialImage
   const about = route === 'about/';
   const project = route?.startsWith('work/');
   const projectIndex = route === 'projects/';
+  const notesSection = route?.startsWith('notes/');
+  const noteArticle = notesSection && route !== 'notes/';
   const editorial = home || project || projectIndex || route === 'contact/';
   const archive = route === 'press/' ? 'press' : about ? 'awards' : '';
   const archiveAttributes = archive ? ' data-archive="' + archive + '" data-archive-version="' + archiveVersions[archive] + '"' : '';
@@ -225,7 +231,7 @@ function layout({ body, title, description, prefix, route, language, socialImage
     const canonical = new URL(languagePath(language) + route, siteUrl).href;
     tags.push(
       '  <link rel="canonical" href="' + escape(canonical) + '">',
-      ...(!home ? [
+      ...(!home && !noteArticle ? [
         ...languages.map((alternate) => '  <link rel="alternate" hreflang="' + alternate + '" href="' +
           escape(new URL(languagePath(alternate) + route, siteUrl).href) + '">'),
         '  <link rel="alternate" hreflang="x-default" href="' + escape(new URL(route, siteUrl).href) + '">',
@@ -233,7 +239,7 @@ function layout({ body, title, description, prefix, route, language, socialImage
       '  <meta property="og:locale" content="' + t(language, 'en_US', 'zh_CN') + '">',
       '  <meta property="og:title" content="' + escape(title) + '">',
       '  <meta property="og:description" content="' + escape(description) + '">',
-      '  <meta property="og:type" content="website">',
+      '  <meta property="og:type" content="' + (noteArticle ? 'article' : 'website') + '">',
       '  <meta property="og:url" content="' + escape(canonical) + '">',
     );
     if (socialImage) {
@@ -255,6 +261,7 @@ function layout({ body, title, description, prefix, route, language, socialImage
     '  <script defer src="' + assets + 'assets/about-reveal.js?v=' + aboutRevealVersion + '"></script>',
   );
   if (route === 'press/') tags.push('  <script defer src="' + assets + 'assets/press.js?v=' + pressScriptVersion + '"></script>');
+  if (notesSection) tags.push('  <link rel="stylesheet" href="' + assets + 'assets/notes.css?v=' + notesStylesVersion + '">');
   if (editorial) tags.push('  <link rel="stylesheet" href="' + assets + 'assets/editorial.css?v=' + editorialStylesVersion + '">');
   if (project) tags.push(
     '  <link rel="stylesheet" href="' + assets + 'assets/project-gallery.css?v=' + projectGalleryStylesVersion + '">',
@@ -269,7 +276,7 @@ function layout({ body, title, description, prefix, route, language, socialImage
     '</head>',
     '<body' + (project ? ' class="project-body"' : '') + archiveAttributes + '>',
     '<a class="skip-link" href="#main-content">' + t(language, 'Skip to content', '跳转到正文') + '</a>',
-    siteHeader(prefix, route, language),
+    siteHeader(prefix, route, language, noteArticle ? 'notes/' : route),
     body,
   );
   if (home || projectIndex) tags.push(philadelphiaClock(language));
@@ -852,12 +859,83 @@ function pressPage(language, press) {
   });
 }
 
+function noteDate(date, language) {
+  const label = new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
+  return '<time datetime="' + escape(date) + '">' + escape(label) + '</time>';
+}
+
+function noteText(parts) {
+  return parts.map((part) => {
+    if (typeof part === 'string') return escape(part);
+    let html = escape(part.text);
+    if (part.italic) html = '<em>' + html + '</em>';
+    if (part.bold) html = '<strong>' + html + '</strong>';
+    return html;
+  }).join('');
+}
+
+function noteRoute(note) {
+  return 'notes/' + encodeURIComponent(note.slug) + '/';
+}
+
+function noteBlock(block, note) {
+  if (block.type === 'heading') return '    <h2>' + escape(block.text) + '</h2>';
+  if (block.type === 'paragraph') return '    <p>' + noteText(block.text) + '</p>';
+  if (block.type === 'figure') {
+    const image = '../../media/' + noteRoute(note) + localPath(block.file);
+    return [
+      '    <figure>',
+      '      <img src="' + image + '" width="' + escape(block.width) + '" height="' + escape(block.height) +
+        '" alt="' + escape(block.alt) + '" loading="lazy" decoding="async">',
+      '      <figcaption>' + noteText(block.caption) + '</figcaption>',
+      '    </figure>',
+    ].join('\n');
+  }
+  throw new Error('Unknown note block type: ' + block.type);
+}
+
+function notePage(note) {
+  const body = [
+    '<main id="main-content" class="archive-page">',
+    '  <article class="note-article">',
+    '    <header>',
+    '      <h1>' + escape(note.title) + '</h1>',
+    '      <p class="note-byline">' + escape(note.byline) + '</p>',
+    '      ' + noteDate(note.date, 'en'),
+    '    </header>',
+    ...note.blocks.map((block) => noteBlock(block, note)),
+    '    <p class="note-back"><a href="../">Back to Notes</a></p>',
+    '  </article>',
+    '</main>',
+  ].join('\n');
+  return layout({
+    title: note.title + ' | ' + siteName('en'),
+    description: note.description,
+    language: 'en',
+    prefix: '../../',
+    route: noteRoute(note),
+    body,
+  });
+}
+
 function notesPage(language) {
   const heading = t(language, 'Notes', '随笔');
   const body = [
     '<main id="main-content" class="archive-page">',
     '  <header class="archive-heading"><h1>' + heading + '</h1></header>',
-    '  <p>' + t(language, 'No notes yet.', '暂无随笔。') + '</p>',
+    ...(notes.length ? [
+      '  <ul class="notes-list">',
+      ...notes.map((note) => [
+        '    <li>',
+        '      ' + noteDate(note.date, language),
+        '      <div>',
+        '        <h2 lang="en"><a href="' + assetPrefix('../', language) + noteRoute(note) + '">' + escape(note.title) + '</a></h2>',
+        ...(language === 'zh-Hans' ? ['        <p>英文原文</p>'] : []),
+        '      </div>',
+        '    </li>',
+      ].join('\n')),
+      '  </ul>',
+    ] : ['  <p>' + t(language, 'No notes yet.', '暂无随笔。') + '</p>']),
     '</main>',
   ].join('\n');
   return layout({
@@ -904,6 +982,7 @@ function sitemap() {
     '  <url><loc>' + escape(siteUrl) + '</loc></url>',
     ...languages.flatMap((language) => paths.map((path) =>
       '  <url><loc>' + escape(new URL(languagePath(language) + path, siteUrl).href) + '</loc></url>')),
+    ...notes.map((note) => '  <url><loc>' + escape(new URL(noteRoute(note), siteUrl).href) + '</loc></url>'),
     '</urlset>',
     '',
   ].join('\n');
@@ -949,6 +1028,15 @@ for (const project of projects) {
   }
   slugs.add(project.slug);
 }
+const noteSlugs = new Set();
+for (const note of noteRecords) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(note.slug) || noteSlugs.has(note.slug)) {
+    throw new Error('Missing, invalid or duplicate note slug: ' + note.slug);
+  }
+  noteSlugs.add(note.slug);
+}
+const notes = noteRecords.toSorted((a, b) => b.date.localeCompare(a.date));
+
 const press = pressRecords
   .map((entry) => ({ ...entry, publisher: String(entry.publisher ?? '').trim() }))
   .sort((a, b) => String(b.date ?? b.year ?? '').localeCompare(String(a.date ?? a.year ?? '')));
@@ -985,8 +1073,9 @@ await Promise.all([
   writePage('index.html', homePage()),
   writePage('zh/index.html', homeRedirectPage()),
   ...languages.flatMap(writeLocale),
+  ...notes.map((note) => writePage(noteRoute(note) + 'index.html', notePage(note))),
   writePage('sitemap.xml', sitemap()),
   writePage('archive-version.json', JSON.stringify(archiveVersions, null, 2) + '\n'),
 ]);
 
-console.log('Built ' + (languages.length * (projects.length + 7 + Number(press.length > 0))) + ' HTML pages and sitemap.');
+console.log('Built ' + (languages.length * (projects.length + 7 + Number(press.length > 0)) + notes.length) + ' HTML pages and sitemap.');
