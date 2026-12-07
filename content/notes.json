@@ -9,13 +9,17 @@
       {
         "type": "paragraph",
         "text": [
-          "Historic preservation tries to freeze a place in time; ecological restoration demands continuous change. For landscape architects working on cultural sites, that divide is rarely just theoretical. Tight budgets often funnel resources into isolated monuments or interpretive signage—one-off gestures that leave wider watershed and community systems untouched. In Pennsylvania’s Chester County, the 1,263-acre ChesLen Preserve sits squarely in this bind. Home to three recorded Underground Railroad stations alongside layered Lenape and Quaker histories, the preserve also confronts flooding, invasive species, and habitat loss."
+          "Landscape architects working on culturally significant sites frequently confront a stubborn divide: historic preservation tends to freeze places in time, while ecological restoration depends on continuous change. Meanwhile, limited funding often pushes projects toward isolated, high-cost interventions that leave broader watershed and community systems untouched. In Pennsylvania’s Chester County, the 1,263-acre ChesLen Preserve embodies this tension. Encompassing three recorded Underground Railroad stations alongside layered Lenape and Quaker histories, the preserve also faces flooding, invasive species, and habitat degradation."
         ]
       },
       {
         "type": "paragraph",
         "text": [
-          "Leaving Traces—a pilot proposal for the Brandywine Greenway—tests a different premise: What if collective ecological care, rather than permanent monuments, served as the primary medium of remembrance? Treating ChesLen Preserve as a testing ground, the work points to four shifts in how designers can pair historical storytelling with watershed repair and lasting community stewardship."
+          {
+            "text": "Leaving Traces",
+            "italic": true
+          },
+          ", a conceptual proposal positioning ChesLen Preserve as a pilot for the Brandywine Greenway, explores an alternative question relevant to cultural landscapes everywhere: What if collective ecological stewardship—rather than permanent monuments—served as the primary medium of remembrance? Four transferable strategies emerged from the project, offering unconventional ways to align historical interpretation, ecological repair, and long-term community care."
         ]
       },
       {
@@ -29,7 +33,7 @@
             "text": "Figure 1: ",
             "bold": true
           },
-          "Rather than confining interpretation to a single monument, a continuous route threads through ChesLen Preserve’s fields, serpentine grasslands, wooded slopes, and creek valleys—pairing historical storytelling with active habitat repair. ",
+          "A proposed landscape route through ChesLen Preserve connects open fields, serpentine grasslands, wooded slopes, and creek valleys, linking historical interpretation with habitat restoration and collective stewardship. ",
           {
             "text": "Image courtesy of Jiewen Hu.",
             "italic": true
