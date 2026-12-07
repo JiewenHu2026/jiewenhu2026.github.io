@@ -36,7 +36,7 @@ function readOptionalContent(name) {
   });
 }
 
-const [projects, pressRecords, honors, projectTranslations, pressTranslations, honorTranslations, noteRecords] = await Promise.all([
+const [projects, pressRecords, honors, projectTranslations, pressTranslations, honorTranslations, noteRecords, noteTranslations] = await Promise.all([
   readContent('projects.json'),
   readOptionalContent('press.json'),
   readOptionalContent('honors.json'),
@@ -44,6 +44,7 @@ const [projects, pressRecords, honors, projectTranslations, pressTranslations, h
   readContent('press.zh.json'),
   readContent('honors.zh.json'),
   readOptionalContent('notes.json'),
+  readOptionalContent('notes.zh.json'),
 ]);
 
 async function readVersionSource(path) {
@@ -202,7 +203,7 @@ function philadelphiaClock(language, indent = '') {
   ].map((line) => indent + line).join('\n');
 }
 
-function layout({ body, title, description, prefix, route, language, socialImage, hasBook = false, notFound = false }) {
+function layout({ body, title, description, prefix, route, language, socialImage, alternateRoute = route, hasBook = false, notFound = false }) {
   const assets = assetPrefix(prefix, language);
   const home = route === '';
   const about = route === 'about/';
@@ -231,7 +232,7 @@ function layout({ body, title, description, prefix, route, language, socialImage
     const canonical = new URL(languagePath(language) + route, siteUrl).href;
     tags.push(
       '  <link rel="canonical" href="' + escape(canonical) + '">',
-      ...(!home && !noteArticle ? [
+      ...(!home && alternateRoute === route ? [
         ...languages.map((alternate) => '  <link rel="alternate" hreflang="' + alternate + '" href="' +
           escape(new URL(languagePath(alternate) + route, siteUrl).href) + '">'),
         '  <link rel="alternate" hreflang="x-default" href="' + escape(new URL(route, siteUrl).href) + '">',
@@ -276,7 +277,7 @@ function layout({ body, title, description, prefix, route, language, socialImage
     '</head>',
     '<body' + (project ? ' class="project-body"' : '') + archiveAttributes + '>',
     '<a class="skip-link" href="#main-content">' + t(language, 'Skip to content', '跳转到正文') + '</a>',
-    siteHeader(prefix, route, language, noteArticle ? 'notes/' : route),
+    siteHeader(prefix, route, language, alternateRoute),
     body,
   );
   if (home || projectIndex) tags.push(philadelphiaClock(language));
@@ -878,11 +879,11 @@ function noteRoute(note) {
   return 'notes/' + encodeURIComponent(note.slug) + '/';
 }
 
-function noteBlock(block, note) {
+function noteBlock(block, mediaPrefix) {
   if (block.type === 'heading') return '    <h2>' + escape(block.text) + '</h2>';
   if (block.type === 'paragraph') return '    <p>' + noteText(block.text) + '</p>';
   if (block.type === 'figure') {
-    const image = '../../media/' + noteRoute(note) + localPath(block.file);
+    const image = mediaPrefix + localPath(block.file);
     return [
       '    <figure>',
       '      <img src="' + image + '" width="' + escape(block.width) + '" height="' + escape(block.height) +
@@ -894,26 +895,36 @@ function noteBlock(block, note) {
   throw new Error('Unknown note block type: ' + block.type);
 }
 
-function notePage(note) {
+function notePage(note, language) {
+  const translation = noteTranslations[note.slug];
+  const localized = language === 'zh-Hans' ? translation : undefined;
+  const { title, byline, description } = localized ?? note;
+  const route = noteRoute(note);
+  const prefix = '../../';
+  const mediaPrefix = assetPrefix(prefix, language) + 'media/' + route;
+  const blocks = localized
+    ? note.blocks.map((block, index) => ({ ...block, ...localized.blocks[index] }))
+    : note.blocks;
   const body = [
     '<main id="main-content" class="archive-page">',
     '  <article class="note-article">',
     '    <header>',
-    '      <h1>' + escape(note.title) + '</h1>',
-    '      <p class="note-byline">' + escape(note.byline) + '</p>',
-    '      ' + noteDate(note.date, 'en'),
+    '      <h1>' + escape(title) + '</h1>',
+    '      <p class="note-byline">' + escape(byline) + '</p>',
+    '      ' + noteDate(note.date, language),
     '    </header>',
-    ...note.blocks.map((block) => noteBlock(block, note)),
-    '    <p class="note-back"><a href="../">Back to Notes</a></p>',
+    ...blocks.map((block) => noteBlock(block, mediaPrefix)),
+    '    <p class="note-back"><a href="../">' + t(language, 'Back to Notes', '返回随笔') + '</a></p>',
     '  </article>',
     '</main>',
   ].join('\n');
   return layout({
-    title: note.title + ' | ' + siteName('en'),
-    description: note.description,
-    language: 'en',
-    prefix: '../../',
-    route: noteRoute(note),
+    title: title + ' | ' + siteName(language),
+    description,
+    language,
+    prefix,
+    route,
+    alternateRoute: translation ? route : 'notes/',
     body,
   });
 }
@@ -925,15 +936,21 @@ function notesPage(language) {
     '  <header class="archive-heading"><h1>' + heading + '</h1></header>',
     ...(notes.length ? [
       '  <ul class="notes-list">',
-      ...notes.map((note) => [
-        '    <li>',
-        '      ' + noteDate(note.date, language),
-        '      <div>',
-        '        <h2 lang="en"><a href="' + assetPrefix('../', language) + noteRoute(note) + '">' + escape(note.title) + '</a></h2>',
-        ...(language === 'zh-Hans' ? ['        <p>英文原文</p>'] : []),
-        '      </div>',
-        '    </li>',
-      ].join('\n')),
+      ...notes.map((note) => {
+        const translation = language === 'zh-Hans' ? noteTranslations[note.slug] : undefined;
+        const englishOriginal = language === 'zh-Hans' && !translation;
+        const href = (englishOriginal ? assetPrefix('../', language) : '../') + noteRoute(note);
+        return [
+          '    <li>',
+          '      ' + noteDate(note.date, language),
+          '      <div>',
+          '        <h2' + (englishOriginal ? ' lang="en"' : '') + '><a href="' + href + '">' +
+            escape(translation?.title ?? note.title) + '</a></h2>',
+          ...(englishOriginal ? ['        <p>英文原文</p>'] : []),
+          '      </div>',
+          '    </li>',
+        ].join('\n');
+      }),
       '  </ul>',
     ] : ['  <p>' + t(language, 'No notes yet.', '暂无随笔。') + '</p>']),
     '</main>',
@@ -980,9 +997,8 @@ function sitemap() {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     '  <url><loc>' + escape(siteUrl) + '</loc></url>',
-    ...languages.flatMap((language) => paths.map((path) =>
+    ...languages.flatMap((language) => [...paths, ...notesIn(language).map(noteRoute)].map((path) =>
       '  <url><loc>' + escape(new URL(languagePath(language) + path, siteUrl).href) + '</loc></url>')),
-    ...notes.map((note) => '  <url><loc>' + escape(new URL(noteRoute(note), siteUrl).href) + '</loc></url>'),
     '</urlset>',
     '',
   ].join('\n');
@@ -1034,8 +1050,17 @@ for (const note of noteRecords) {
     throw new Error('Missing, invalid or duplicate note slug: ' + note.slug);
   }
   noteSlugs.add(note.slug);
+  const translation = noteTranslations[note.slug];
+  if (translation && (translation.blocks?.length !== note.blocks.length ||
+      translation.blocks.some((block, index) => block.type !== note.blocks[index].type))) {
+    throw new Error('Mismatched translated note structure for ' + note.slug);
+  }
 }
 const notes = noteRecords.toSorted((a, b) => b.date.localeCompare(a.date));
+
+function notesIn(language) {
+  return language === 'en' ? notes : notes.filter((note) => noteTranslations[note.slug]);
+}
 
 const press = pressRecords
   .map((entry) => ({ ...entry, publisher: String(entry.publisher ?? '').trim() }))
@@ -1060,6 +1085,7 @@ function writeLocale(language) {
   return [
     write('projects/index.html', projectsPage(language, localizedProjects)),
     write('notes/index.html', notesPage(language)),
+    ...notesIn(language).map((note) => write(noteRoute(note) + 'index.html', notePage(note, language))),
     write('about/index.html', aboutPage(language, awardsByYear)),
     write('contact/index.html', contactPage(language)),
     write('awards/index.html', awardsRedirectPage(language)),
@@ -1073,9 +1099,10 @@ await Promise.all([
   writePage('index.html', homePage()),
   writePage('zh/index.html', homeRedirectPage()),
   ...languages.flatMap(writeLocale),
-  ...notes.map((note) => writePage(noteRoute(note) + 'index.html', notePage(note))),
   writePage('sitemap.xml', sitemap()),
   writePage('archive-version.json', JSON.stringify(archiveVersions, null, 2) + '\n'),
 ]);
 
-console.log('Built ' + (languages.length * (projects.length + 7 + Number(press.length > 0)) + notes.length) + ' HTML pages and sitemap.');
+const pagesPerLanguage = projects.length + 7 + Number(press.length > 0);
+const pageCount = languages.length * pagesPerLanguage + languages.flatMap(notesIn).length;
+console.log('Built ' + pageCount + ' HTML pages and sitemap.');

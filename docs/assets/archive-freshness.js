@@ -15,7 +15,8 @@
       const path = new URL(prefix + route, siteRoot).pathname;
       return [path, path.slice(0, -1), path + 'index.html'];
     })));
-  const detailPaths = ['work/', 'zh/work/', 'notes/'].map((route) => new URL(route, siteRoot).pathname);
+  const detailPaths = localePrefixes.flatMap((prefix) =>
+    ['work/', 'notes/'].map((route) => new URL(prefix + route, siteRoot).pathname));
 
   function isSitePage(url) {
     if (url.origin !== siteRoot.origin) return false;
