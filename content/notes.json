@@ -12,9 +12,19 @@
         "zh": "ChesLen 自然保护区"
       },
       {
+        "url": "https://archive.org/details/historyofundergr00smed_0",
+        "en": "recorded Underground Railroad stations",
+        "zh": "有据可考的「地下铁路」庇护站点"
+      },
+      {
         "url": "https://www.brandywine.org/conservancy/greenway",
         "en": "Brandywine Greenway",
         "zh": "布兰迪万绿道"
+      },
+      {
+        "url": "https://www.press.uillinois.edu/books/?id=p079542",
+        "en": "geography of resistance",
+        "zh": "抵抗的地理"
       },
       {
         "url": "https://news.maryland.gov/dnr/2022/11/20/harriet-tubman-the-ultimate-outdoorswoman/",
@@ -25,6 +35,11 @@
         "url": "https://www.fws.gov/story/life-beyond-death-tree",
         "en": "snag-habitat ecology",
         "zh": "枯立木的栖息价值"
+      },
+      {
+        "url": "https://lj.uwpress.org/content/14/2/161",
+        "en": "cues to care",
+        "zh": "养护线索"
       },
       {
         "url": "https://docsouth.unc.edu/neh/bibb/bibb.html",
@@ -39,7 +54,12 @@
       {
         "url": "https://www.natlands.org/news/prescribed-fire-progress/",
         "en": "Natural Lands’ prescribed-burn stewardship",
-        "zh": "Natural Lands 在 ChesLen 自然保护区的计划烧除工作"
+        "zh": "Natural Lands 的计划烧除工作"
+      },
+      {
+        "url": "https://www.naturalheritage.state.pa.us/cnhi/cnhi/Unionville%20Serpentine%20Barren%20NHA.pdf",
+        "en": "Unionville Serpentine Barrens",
+        "zh": "尤宁维尔蛇纹岩荒原（Unionville Serpentine Barrens）"
       },
       {
         "url": "https://extension.psu.edu/keystone-shrubs-of-pennsylvania",
@@ -62,16 +82,26 @@
         "zh": "Xerces Society 的萤火虫保护指南"
       },
       {
+        "url": "https://www.loc.gov/item/11008368/",
+        "en": "William Still",
+        "zh": "威廉·斯蒂尔"
+      },
+      {
         "url": "https://www.harvarddesignmagazine.org/articles/memory-and-counter-memory/",
         "en": "James E. Young",
         "zh": "詹姆斯·E·扬（James E. Young）"
+      },
+      {
+        "url": "https://muse.jhu.edu/book/49665",
+        "en": "curated decay",
+        "zh": "引导式衰变"
       }
     ],
     "blocks": [
       {
         "type": "paragraph",
         "text": [
-          "Landscape architects working on culturally significant sites frequently confront a stubborn divide: historic preservation tends to freeze places in time, while ecological restoration depends on continuous change. Meanwhile, finite budgets are often absorbed by isolated, capital-intensive memorials or interpretive installations, leaving broader watershed and community systems untouched. In Pennsylvania’s Chester County, the 1,282-acre ChesLen Preserve embodies this tension. Encompassing three recorded Underground Railroad stations alongside layered Lenape and Quaker histories, the preserve also faces flooding, invasive species, and habitat degradation."
+          "Landscape architects working on culturally significant sites frequently confront a stubborn divide: historic preservation tends to freeze places in time, while ecological restoration depends on continuous change. Meanwhile, finite budgets are often absorbed by isolated, capital-intensive memorials or interpretive installations, leaving broader watershed and community systems untouched. In Pennsylvania’s Chester County, the 1,282-acre ChesLen Preserve embodies this tension. Encompassing two recorded Underground Railroad stations alongside layered Lenape and Quaker histories, the preserve also faces flooding, invasive species, and habitat degradation."
         ]
       },
       {
@@ -133,7 +163,7 @@
       {
         "type": "paragraph",
         "text": [
-          "Park norms—especially daylight-only hours and stay-on-trail boundaries—quietly limit how history is read. While the Brandywine Greenway currently opens from sunrise to sunset along a defined corridor, the Underground Railroad operated from sunset to sunrise, pushing freedom seekers off established roads and into wild terrain for concealment. Leaving Traces widens the Greenway in both time and reach: extending guided walks past dusk while drawing visitors off the main trail into less scripted ground. Informed by a choreography study of visibility, sound, touch, and rhythm, these nocturnal routes trade passive viewing for embodied awareness—letting narrowing light, uneven footing, and night acoustics carry the story."
+          "Park norms—especially daylight-only hours and stay-on-trail boundaries—quietly limit how history is read. While the Brandywine Greenway opens sunrise to sunset along a defined corridor, the Underground Railroad ran sunset to sunrise across what historian Cheryl Janifer LaRoche calls a “geography of resistance,” pushing freedom seekers off roads into wild terrain. Leaving Traces widens the Greenway in both time and reach: extending guided walks past dusk while drawing visitors off the main trail into less scripted ground. Informed by a choreography study of visibility, sound, touch, and rhythm, these nocturnal routes trade passive viewing for embodied awareness—letting narrowing light, uneven footing, and night acoustics carry the story."
         ]
       },
       {
@@ -171,7 +201,7 @@
             "text": "Signal Valley (Snag Habitat & Acoustic Memory): ",
             "bold": true
           },
-          "Accounts of Harriet Tubman describe her imitating owl calls to signal people in hiding—an acoustic code rooted in woodland literacy and trust. Here, reshaped valley depressions hold floodwater to shave peak flows and trap sediment. Where prolonged inundation kills existing trees, the design resists conventional clearing. Grounded in snag-habitat ecology, standing dead trunks remain as perches, foraging posts, and future nesting cavities, supplemented by species-specific carvings made with local artists and ecologists. On clear winter dusks, visitors pair self-guided historical audio with returning owls, watching floodwater and weathering wood reshape the valley.  "
+          "Accounts of Harriet Tubman describe her imitating owl calls to signal people in hiding—an acoustic code rooted in woodland literacy and trust. Here, reshaped valley depressions hold floodwater to shave peak flows and trap sediment. Where prolonged inundation kills existing trees, the design resists conventional clearing. Grounded in snag-habitat ecology, standing dead trunks remain as perches and nesting cavities, while artist-and-ecologist carvings offer what Joan Nassauer calls “cues to care,” making flood mortality legible as evolving habitat. On clear winter dusks, visitors pair self-guided historical audio with returning owls, watching floodwater and weathering wood reshape the valley.  "
         ]
       },
       {
@@ -199,7 +229,7 @@
             "text": "Sheltering Woodland (Prescribed Fire & Survival Botany): ",
             "bold": true
           },
-          "Freedom seekers often traveled with few provisions, relying on keen botanical literacy to survive. In his 1849 narrative, Henry Bibb recalled eating wild pawpaws, persimmons, and grapes while fleeing with his family; in 1855, John Brown described subsisting on pine roots and sassafras buds. Extending Natural Lands’ prescribed-burn stewardship at ChesLen Preserve, controlled fire and selective clearing restore rare serpentine grasslands, while native keystone edible shrubs along woodland edges provide wildlife cover and seasonal foraging—turning ongoing community maintenance into a living archive of survival knowledge.  "
+          "Freedom seekers often traveled with few provisions, relying on keen botanical literacy to survive. In his 1849 narrative, Henry Bibb recalled eating wild pawpaws, persimmons, and grapes while fleeing with his family; in 1855, John Brown described subsisting on pine roots and sassafras buds. Extending Natural Lands’ prescribed-burn stewardship across the globally rare Unionville Serpentine Barrens, historically kept open by Indigenous fire, controlled burns and selective clearing restore a grassland mosaic, while native keystone edible shrubs along woodland edges offer cover and seasonal foraging, turning ongoing care into a living archive of survival knowledge.  "
         ]
       },
       {
@@ -283,7 +313,7 @@
       {
         "type": "paragraph",
         "text": [
-          "As memorial scholar James E. Young has noted, assigning monumental form to memory can quietly relieve communities of the obligation to remember. At ChesLen Preserve, a temporary Storytelling Center built from locally salvaged timber tests the reverse. Historical accounts and oral memories are inscribed across the floor beneath a suspended wax ceiling, informed by material tests of water-to-wax ratios under simulated solar heat. As daylight warms and softens the ceiling, the room opens to the sky while dripping wax gradually obscures—and eventually buries—the words below. What makes the room more visible also makes its stories less legible. Over time, the timber frame itself weathers away. By keeping memory’s fragility in plain sight, the structure hands preservation back to the people who read, listen, and carry those stories beyond its walls."
+          "As memorial scholar James E. Young has noted, assigning monumental form to memory can quietly relieve communities of the obligation to remember. At ChesLen Preserve, a temporary Storytelling Center built from locally salvaged timber tests the reverse. Historical accounts and oral memories are inscribed across the floor beneath a suspended wax ceiling, informed by material tests of water-to-wax ratios under simulated solar heat. As daylight warms and softens the ceiling, the room opens to the sky while dripping wax gradually obscures—and eventually buries—the words below. What makes the room more visible also makes its stories less legible. Over time, the timber frame weathers away in what heritage scholar Caitlin DeSilvey terms “curated decay.” By keeping memory’s fragility in plain sight, the structure hands preservation back to the people who read, listen, and carry those stories beyond its walls."
         ]
       },
       {
