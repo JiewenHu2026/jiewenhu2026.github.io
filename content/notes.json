@@ -71,7 +71,7 @@
       {
         "type": "paragraph",
         "text": [
-          "Landscape architects working on culturally significant sites frequently confront a stubborn divide: historic preservation tends to freeze places in time, while ecological restoration depends on continuous change. Meanwhile, limited funding often pushes projects toward isolated, high-cost interventions that leave broader watershed and community systems untouched. In Pennsylvania’s Chester County, the 1,282-acre ChesLen Preserve embodies this tension. Encompassing three recorded Underground Railroad stations alongside layered Lenape and Quaker histories, the preserve also faces flooding, invasive species, and habitat degradation."
+          "Landscape architects working on culturally significant sites frequently confront a stubborn divide: historic preservation tends to freeze places in time, while ecological restoration depends on continuous change. Meanwhile, finite budgets are often absorbed by isolated, capital-intensive memorials or interpretive installations, leaving broader watershed and community systems untouched. In Pennsylvania’s Chester County, the 1,282-acre ChesLen Preserve embodies this tension. Encompassing three recorded Underground Railroad stations alongside layered Lenape and Quaker histories, the preserve also faces flooding, invasive species, and habitat degradation."
         ]
       },
       {
@@ -326,6 +326,20 @@
         "type": "paragraph",
         "text": [
           "Every landscape records how a community chooses to care for it. Whether leaving flood-killed snags for owls, notching salvaged logs for fireflies, or opening trails after dark, Leaving Traces argues that honoring history does not require holding nature still. When landscape architects treat maintenance cycles, material loops, and even impermanence as storytelling mediums, stewardship stops being an afterthought—and becomes the trace each generation leaves for the next."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Author Bio"
+      },
+      {
+        "type": "paragraph",
+        "text": [
+          {
+            "text": "Jiewen Hu, Associate ASLA",
+            "bold": true
+          },
+          ", is a landscape designer and researcher based in Philadelphia who practices at OLIN. Focusing on cultural landscapes, collective memory, and material expression, she explores how public spaces can reveal complex histories and create conditions for healing, belonging, and shared experience. She holds a Master of Landscape Architecture from the University of Pennsylvania."
         ]
       }
     ]
