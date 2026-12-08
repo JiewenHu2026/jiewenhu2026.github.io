@@ -868,7 +868,7 @@ function noteDate(date, language) {
 function noteLinkRenderer(references, language) {
   if (!references?.length) return escape;
   const destinations = new Map(references.map(({ en, zh, url }) => [t(language, en, zh), safeUrl(url)]));
-  const anchors = [...destinations.keys()].map((anchor) => anchor.replace(/[.*+?^{}$()|[\]\\]/g, '\\$&'));
+  const anchors = [...destinations.keys()].sort((a, b) => b.length - a.length).map((anchor) => anchor.replace(/[.*+?^{}$()|[\]\\]/g, '\\$&'));
   const pattern = new RegExp('(' + anchors.join('|') + ')');
   return (text) => text.split(pattern).map((fragment, index) => {
     const label = escape(fragment);

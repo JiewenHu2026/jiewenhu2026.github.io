@@ -32,6 +32,11 @@
         "zh": "1849 年的记述"
       },
       {
+        "url": "https://docsouth.unc.edu/neh/jbrown/jbrown.html",
+        "en": "John Brown",
+        "zh": "约翰·布朗"
+      },
+      {
         "url": "https://www.natlands.org/news/prescribed-fire-progress/",
         "en": "Natural Lands’ prescribed-burn stewardship",
         "zh": "Natural Lands 在 ChesLen 自然保护区的计划烧除工作"
@@ -55,6 +60,11 @@
         "url": "https://www.xerces.org/publications/brochures/firefly-conservation-guide-to-protecting-jewels-of-night",
         "en": "Xerces Society guidelines",
         "zh": "Xerces Society 的萤火虫保护指南"
+      },
+      {
+        "url": "https://www.harvarddesignmagazine.org/articles/memory-and-counter-memory/",
+        "en": "James E. Young",
+        "zh": "詹姆斯·E·扬（James E. Young）"
       }
     ],
     "blocks": [
@@ -273,7 +283,7 @@
       {
         "type": "paragraph",
         "text": [
-          "Permanent memorials carry a quiet paradox: once memory is outsourced to stone or steel, communities are free to become passive spectators. At ChesLen Preserve, a temporary Storytelling Center built from locally salvaged timber tests the reverse. Historical accounts and oral memories are inscribed across the floor beneath a suspended wax ceiling, informed by material tests of water-to-wax ratios under simulated solar heat. As daylight warms and softens the ceiling, the room opens to the sky while dripping wax gradually obscures—and eventually buries—the words below. What makes the room more visible also makes its stories less legible. Over time, the timber frame itself weathers away. By keeping memory’s fragility in plain sight, the structure hands preservation back to the people who read, listen, and carry those stories beyond its walls."
+          "As memorial scholar James E. Young has noted, assigning monumental form to memory can quietly relieve communities of the obligation to remember. At ChesLen Preserve, a temporary Storytelling Center built from locally salvaged timber tests the reverse. Historical accounts and oral memories are inscribed across the floor beneath a suspended wax ceiling, informed by material tests of water-to-wax ratios under simulated solar heat. As daylight warms and softens the ceiling, the room opens to the sky while dripping wax gradually obscures—and eventually buries—the words below. What makes the room more visible also makes its stories less legible. Over time, the timber frame itself weathers away. By keeping memory’s fragility in plain sight, the structure hands preservation back to the people who read, listen, and carry those stories beyond its walls."
         ]
       },
       {
