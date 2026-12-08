@@ -18,50 +18,50 @@
       },
       {
         "url": "https://news.maryland.gov/dnr/2022/11/20/harriet-tubman-the-ultimate-outdoorswoman/",
-        "en": "accounts of Harriet Tubman",
-        "zh": "哈丽雅特·塔布曼"
+        "en": "Accounts of Harriet Tubman",
+        "zh": "有关哈丽雅特·塔布曼的记述"
       },
       {
         "url": "https://www.fws.gov/story/life-beyond-death-tree",
-        "en": "standing dead trunks",
-        "zh": "枯立木"
+        "en": "snag-habitat ecology",
+        "zh": "枯立木的栖息价值"
       },
       {
         "url": "https://docsouth.unc.edu/neh/bibb/bibb.html",
-        "en": "Henry Bibb",
-        "zh": "亨利·比布"
+        "en": "1849 narrative",
+        "zh": "1849 年的记述"
       },
       {
         "url": "https://www.natlands.org/news/prescribed-fire-progress/",
-        "en": "prescribed burns",
-        "zh": "计划烧除"
+        "en": "Natural Lands’ prescribed-burn stewardship",
+        "zh": "Natural Lands 在 ChesLen 自然保护区的计划烧除工作"
       },
       {
         "url": "https://extension.psu.edu/keystone-shrubs-of-pennsylvania",
-        "en": "native edible shrubs",
-        "zh": "乡土可食灌木"
+        "en": "native keystone edible shrubs",
+        "zh": "有关键生态作用的乡土可食灌木"
       },
       {
         "url": "https://docsouth.unc.edu/neh/jbrown/jbrown.html",
-        "en": "John Brown’s 1855 account",
+        "en": "John Brown’s 1855 narrative",
         "zh": "约翰·布朗在 1855 年的记述"
       },
       {
         "url": "https://www.nrcs.usda.gov/resources/guides-and-instructions/after-the-fire-log-erosion-barriers",
-        "en": "salvaged timber laid uphill",
-        "zh": "在上坡一侧铺设回收木材"
+        "en": "USDA log-erosion-barrier practices",
+        "zh": "美国农业部的原木拦蚀做法"
       },
       {
         "url": "https://www.xerces.org/publications/brochures/firefly-conservation-guide-to-protecting-jewels-of-night",
-        "en": "limits on artificial light",
-        "zh": "对人工照明的限制"
+        "en": "Xerces Society guidelines",
+        "zh": "Xerces Society 的萤火虫保护指南"
       }
     ],
     "blocks": [
       {
         "type": "paragraph",
         "text": [
-          "Landscape architects working on culturally significant sites frequently confront a stubborn divide: historic preservation tends to freeze places in time, while ecological restoration depends on continuous change. Meanwhile, limited funding often pushes projects toward isolated, high-cost interventions that leave broader watershed and community systems untouched. In Pennsylvania’s Chester County, the 1,263-acre ChesLen Preserve embodies this tension. Encompassing three recorded Underground Railroad stations alongside layered Lenape and Quaker histories, the preserve also faces flooding, invasive species, and habitat degradation."
+          "Landscape architects working on culturally significant sites frequently confront a stubborn divide: historic preservation tends to freeze places in time, while ecological restoration depends on continuous change. Meanwhile, limited funding often pushes projects toward isolated, high-cost interventions that leave broader watershed and community systems untouched. In Pennsylvania’s Chester County, the 1,282-acre ChesLen Preserve embodies this tension. Encompassing three recorded Underground Railroad stations alongside layered Lenape and Quaker histories, the preserve also faces flooding, invasive species, and habitat degradation."
         ]
       },
       {
@@ -151,17 +151,17 @@
       {
         "type": "paragraph",
         "text": [
-          "Too often, ecological engineering and cultural programming live in separate drawing sets. At ChesLen Preserve, they operate as a single closed loop: timber thinned during grassland restoration is salvaged on-site to build erosion structures and temporary architecture elsewhere in the preserve. Across three landscapes, documented accounts of flight directly shape how those systems are designed and managed:"
+          "Too often, ecological engineering and historical interpretation sit in separate drawing sets. At ChesLen Preserve, primary 19th-century accounts of flight directly govern applied restoration—linked by an on-site loop where timber cleared during grassland management is salvaged for erosion barriers and temporary structures elsewhere:"
         ]
       },
       {
         "type": "paragraph",
         "text": [
           {
-            "text": "Signal Valley (Embracing Flood Mortality): ",
+            "text": "Signal Valley (Snag Habitat & Acoustic Memory): ",
             "bold": true
           },
-          "Drawing on accounts of Harriet Tubman using imitated owl calls to signal people in hiding, reshaped valley depressions hold floodwater and trap sediment. When prolonged inundation kills existing trees, the design resists the urge to clear them. Instead, standing dead trunks stay put—and local wood artists and ecologists carve perches and nesting cavities into the snags for owls and songbirds—turning flood dynamics into visible, evolving habitat. "
+          "Accounts of Harriet Tubman describe her imitating owl calls to signal people in hiding—an acoustic code rooted in woodland literacy and trust. Here, reshaped valley depressions hold floodwater to shave peak flows and trap sediment. Where prolonged inundation kills existing trees, the design resists conventional clearing. Grounded in snag-habitat ecology, standing dead trunks remain as perches, foraging posts, and future nesting cavities, supplemented by species-specific carvings made with local artists and ecologists. On clear winter dusks, visitors pair self-guided historical audio with returning owls, watching floodwater and weathering wood reshape the valley.  "
         ]
       },
       {
@@ -186,10 +186,10 @@
         "type": "paragraph",
         "text": [
           {
-            "text": "Sheltering Woodland (Fire and Foraging): ",
+            "text": "Sheltering Woodland (Prescribed Fire & Survival Botany): ",
             "bold": true
           },
-          "Henry Bibb wrote of surviving on wild pawpaws, persimmons, and grapes while fleeing with his family; John Brown sustained himself on pine roots and sassafras buds. Translating that botanical knowledge into land management, prescribed burns and selective clearing restore rare serpentine grasslands, while native edible shrubs along woodland edges pair habitat recovery with seasonal foraging and storytelling. "
+          "Freedom seekers often traveled with few provisions, relying on keen botanical literacy to survive. In his 1849 narrative, Henry Bibb recalled eating wild pawpaws, persimmons, and grapes while fleeing with his family; in 1855, John Brown described subsisting on pine roots and sassafras buds. Extending Natural Lands’ prescribed-burn stewardship at ChesLen Preserve, controlled fire and selective clearing restore rare serpentine grasslands, while native keystone edible shrubs along woodland edges provide wildlife cover and seasonal foraging—turning ongoing community maintenance into a living archive of survival knowledge.  "
         ]
       },
       {
@@ -214,10 +214,10 @@
         "type": "paragraph",
         "text": [
           {
-            "text": "Shadowed Ditch (Dark Skies and Notched Wood): ",
+            "text": "Shadowed Ditch (Log Barriers, Moss & Dark-Sky Refuges): ",
             "bold": true
           },
-          "Inspired by John Brown’s 1855 account of reading tree moss at daybreak to infer north, salvaged timber laid uphill intercepts runoff, slows erosion, and creates shaded, moist surfaces for moss colonization. Hand-carved grooves in the logs provide microhabitats for firefly foraging and egg-laying, while limits on artificial light preserve the darkness required for both nocturnal wayfinding and firefly communication."
+          "John Brown’s 1855 narrative recounts traveling after dusk and checking tree moss at daybreak to infer north. Uphill from the creek, guided evening walks test that clue firsthand—exploring both how natural signs aided orientation and where their reliability breaks down. Adapting USDA log-erosion-barrier practices, salvaged timber intercepts runoff, traps sediment, and creates the cool, moist microclimates moss needs to spread. Hand-notched logs, retained leaf litter, decaying wood, moist native grasses, and nectar wildflowers rebuild firefly habitat—paired with strict artificial-light limits, following Xerces Society guidelines, to preserve the darkness fireflies need to signal."
         ]
       },
       {
