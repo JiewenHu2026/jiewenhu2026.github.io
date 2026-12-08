@@ -96,11 +96,11 @@
   font-size: .875rem;
 }
 
-.note-back a {
+.note-article a {
   color: var(--accent);
 }
 
-.note-back a:hover {
+.note-article a:hover {
   color: var(--ink);
 }
 

@@ -5,6 +5,58 @@
     "byline": "By Jiewen Hu",
     "date": "2026-12-06",
     "description": "Jiewen Hu reflects on how Leaving Traces uses ecological stewardship to keep cultural memory alive at ChesLen Preserve.",
+    "references": [
+      {
+        "url": "https://www.natlands.org/visit/cheslen-preserve/",
+        "en": "ChesLen Preserve",
+        "zh": "ChesLen 自然保护区"
+      },
+      {
+        "url": "https://www.brandywine.org/conservancy/greenway",
+        "en": "Brandywine Greenway",
+        "zh": "布兰迪万绿道"
+      },
+      {
+        "url": "https://news.maryland.gov/dnr/2022/11/20/harriet-tubman-the-ultimate-outdoorswoman/",
+        "en": "accounts of Harriet Tubman",
+        "zh": "哈丽雅特·塔布曼"
+      },
+      {
+        "url": "https://www.fws.gov/story/life-beyond-death-tree",
+        "en": "standing dead trunks",
+        "zh": "枯立木"
+      },
+      {
+        "url": "https://docsouth.unc.edu/neh/bibb/bibb.html",
+        "en": "Henry Bibb",
+        "zh": "亨利·比布"
+      },
+      {
+        "url": "https://www.natlands.org/news/prescribed-fire-progress/",
+        "en": "prescribed burns",
+        "zh": "计划烧除"
+      },
+      {
+        "url": "https://extension.psu.edu/keystone-shrubs-of-pennsylvania",
+        "en": "native edible shrubs",
+        "zh": "乡土可食灌木"
+      },
+      {
+        "url": "https://docsouth.unc.edu/neh/jbrown/jbrown.html",
+        "en": "John Brown’s 1855 account",
+        "zh": "约翰·布朗在 1855 年的记述"
+      },
+      {
+        "url": "https://www.nrcs.usda.gov/resources/guides-and-instructions/after-the-fire-log-erosion-barriers",
+        "en": "salvaged timber laid uphill",
+        "zh": "在上坡一侧铺设回收木材"
+      },
+      {
+        "url": "https://www.xerces.org/publications/brochures/firefly-conservation-guide-to-protecting-jewels-of-night",
+        "en": "limits on artificial light",
+        "zh": "对人工照明的限制"
+      }
+    ],
     "blocks": [
       {
         "type": "paragraph",

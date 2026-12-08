@@ -865,10 +865,24 @@ function noteDate(date, language) {
   return '<time datetime="' + escape(date) + '">' + escape(label) + '</time>';
 }
 
-function noteText(parts) {
+function noteLinkRenderer(references, language) {
+  if (!references?.length) return escape;
+  const destinations = new Map(references.map(({ en, zh, url }) => [t(language, en, zh), safeUrl(url)]));
+  const anchors = [...destinations.keys()].map((anchor) => anchor.replace(/[.*+?^{}$()|[\]\\]/g, '\\$&'));
+  const pattern = new RegExp('(' + anchors.join('|') + ')');
+  return (text) => text.split(pattern).map((fragment, index) => {
+    const label = escape(fragment);
+    const href = index % 2 === 1 ? destinations.get(fragment) : undefined;
+    if (!href) return label;
+    destinations.delete(fragment);
+    return '<a href="' + href + '">' + label + '</a>';
+  }).join('');
+}
+
+function noteText(parts, renderText = escape) {
   return parts.map((part) => {
-    if (typeof part === 'string') return escape(part);
-    let html = escape(part.text);
+    if (typeof part === 'string') return renderText(part);
+    let html = renderText(part.text);
     if (part.italic) html = '<em>' + html + '</em>';
     if (part.bold) html = '<strong>' + html + '</strong>';
     return html;
@@ -879,16 +893,16 @@ function noteRoute(note) {
   return 'notes/' + encodeURIComponent(note.slug) + '/';
 }
 
-function noteBlock(block, mediaPrefix) {
+function noteBlock(block, mediaPrefix, renderText) {
   if (block.type === 'heading') return '    <h2>' + escape(block.text) + '</h2>';
-  if (block.type === 'paragraph') return '    <p>' + noteText(block.text) + '</p>';
+  if (block.type === 'paragraph') return '    <p>' + noteText(block.text, renderText) + '</p>';
   if (block.type === 'figure') {
     const image = mediaPrefix + localPath(block.file);
     return [
       '    <figure>',
       '      <img src="' + image + '" width="' + escape(block.width) + '" height="' + escape(block.height) +
         '" alt="' + escape(block.alt) + '" loading="lazy" decoding="async">',
-      '      <figcaption>' + noteText(block.caption) + '</figcaption>',
+      '      <figcaption>' + noteText(block.caption, renderText) + '</figcaption>',
       '    </figure>',
     ].join('\n');
   }
@@ -902,6 +916,8 @@ function notePage(note, language) {
   const route = noteRoute(note);
   const prefix = '../../';
   const mediaPrefix = assetPrefix(prefix, language) + 'media/' + route;
+  // Keep editorial links separate from the text imported from the source document.
+  const renderText = noteLinkRenderer(note.references, language);
   const blocks = localized
     ? note.blocks.map((block, index) => ({ ...block, ...localized.blocks[index] }))
     : note.blocks;
@@ -913,7 +929,7 @@ function notePage(note, language) {
     '      <p class="note-byline">' + escape(byline) + '</p>',
     '      ' + noteDate(note.date, language),
     '    </header>',
-    ...blocks.map((block) => noteBlock(block, mediaPrefix)),
+    ...blocks.map((block) => noteBlock(block, mediaPrefix, renderText)),
     '    <p class="note-back"><a href="../">' + t(language, 'Back to Notes', '返回随笔') + '</a></p>',
     '  </article>',
     '</main>',
