@@ -33,13 +33,8 @@
       },
       {
         "url": "https://www.fws.gov/story/life-beyond-death-tree",
-        "en": "snag-habitat ecology",
-        "zh": "枯立木的栖息价值"
-      },
-      {
-        "url": "https://lj.uwpress.org/content/14/2/161",
-        "en": "cues to care",
-        "zh": "养护线索"
+        "en": "standing dead trunks",
+        "zh": "枯立木"
       },
       {
         "url": "https://docsouth.unc.edu/neh/bibb/bibb.html",
@@ -53,18 +48,13 @@
       },
       {
         "url": "https://www.natlands.org/news/prescribed-fire-progress/",
-        "en": "Natural Lands’ prescribed-burn stewardship",
-        "zh": "Natural Lands 的计划烧除工作"
-      },
-      {
-        "url": "https://www.naturalheritage.state.pa.us/cnhi/cnhi/Unionville%20Serpentine%20Barren%20NHA.pdf",
-        "en": "Unionville Serpentine Barrens",
-        "zh": "尤宁维尔蛇纹岩荒原（Unionville Serpentine Barrens）"
+        "en": "prescribed burning",
+        "zh": "计划烧除"
       },
       {
         "url": "https://extension.psu.edu/keystone-shrubs-of-pennsylvania",
-        "en": "native keystone edible shrubs",
-        "zh": "有关键生态作用的乡土可食灌木"
+        "en": "native edible shrubs",
+        "zh": "乡土可食灌木"
       },
       {
         "url": "https://docsouth.unc.edu/neh/jbrown/jbrown.html",
@@ -73,13 +63,23 @@
       },
       {
         "url": "https://www.nrcs.usda.gov/resources/guides-and-instructions/after-the-fire-log-erosion-barriers",
-        "en": "USDA log-erosion-barrier practices",
-        "zh": "美国农业部的原木拦蚀做法"
+        "en": "intercept runoff and retain sediment",
+        "zh": "拦截径流、截留泥沙"
       },
       {
         "url": "https://www.xerces.org/publications/brochures/firefly-conservation-guide-to-protecting-jewels-of-night",
-        "en": "Xerces Society guidelines",
-        "zh": "Xerces Society 的萤火虫保护指南"
+        "en": "darkness fireflies need to communicate",
+        "zh": "萤火虫传递信号所需的黑暗"
+      },
+      {
+        "url": "https://news.maryland.gov/dnr/2022/11/20/harriet-tubman-the-ultimate-outdoorswoman/",
+        "en": "Harriet Tubman",
+        "zh": "哈丽雅特·塔布曼"
+      },
+      {
+        "url": "https://archive.org/details/historyofundergr00smed_0",
+        "en": "Eusebius Barnard",
+        "zh": "尤西比乌斯·巴纳德（Eusebius Barnard）"
       },
       {
         "url": "https://www.loc.gov/item/11008368/",
@@ -90,11 +90,6 @@
         "url": "https://www.harvarddesignmagazine.org/articles/memory-and-counter-memory/",
         "en": "James E. Young",
         "zh": "詹姆斯·E·扬（James E. Young）"
-      },
-      {
-        "url": "https://muse.jhu.edu/book/49665",
-        "en": "curated decay",
-        "zh": "引导式衰变"
       }
     ],
     "blocks": [
@@ -127,7 +122,7 @@
           },
           "A proposed landscape route through ChesLen Preserve connects open fields, serpentine grasslands, wooded slopes, and creek valleys, linking historical interpretation with habitat restoration and collective stewardship. ",
           {
-            "text": "Image courtesy of Jiewen Hu.",
+            "text": "Image by Jiewen Hu.",
             "italic": true
           }
         ]
@@ -155,7 +150,7 @@
           },
           "History and ecology move on the same terrain and clock. Overlaying Chester County’s Underground Railroad with watersheds, trails, and local communities—against recurring cycles of escape, harvest, flooding, and migration—reveals the living systems that shaped flight and still anchor stewardship today. ",
           {
-            "text": "Image courtesy of Jiewen Hu.",
+            "text": "Image by Jiewen Hu.",
             "italic": true
           }
         ]
@@ -179,7 +174,7 @@
           },
           "A three-part site framework reads existing ecological and historical traces, pairs habitat restoration with on-site timber salvage, and opens new sensory encounters beyond the main trail. ",
           {
-            "text": "Image courtesy of Jiewen Hu.",
+            "text": "Image by Jiewen Hu.",
             "italic": true
           }
         ]
@@ -191,17 +186,17 @@
       {
         "type": "paragraph",
         "text": [
-          "Too often, ecological engineering and historical interpretation sit in separate drawing sets. At ChesLen Preserve, primary 19th-century accounts of flight directly govern applied restoration—linked by an on-site loop where timber cleared during grassland management is salvaged for erosion barriers and temporary structures elsewhere:"
+          "At ChesLen Preserve, ecological restoration and historical interpretation work together on the same ground. Primary 19th-century accounts of flight inform applied restoration—linked by an on-site loop where timber cleared during grassland management is salvaged for erosion barriers and temporary structures elsewhere:"
         ]
       },
       {
         "type": "paragraph",
         "text": [
           {
-            "text": "Signal Valley (Snag Habitat & Acoustic Memory): ",
+            "text": "Signal Valley (Listening Across Water and Time): ",
             "bold": true
           },
-          "Accounts of Harriet Tubman describe her imitating owl calls to signal people in hiding—an acoustic code rooted in woodland literacy and trust. Here, reshaped valley depressions hold floodwater to shave peak flows and trap sediment. Where prolonged inundation kills existing trees, the design resists conventional clearing. Grounded in snag-habitat ecology, standing dead trunks remain as perches and nesting cavities, while artist-and-ecologist carvings offer what Joan Nassauer calls “cues to care,” making flood mortality legible as evolving habitat. On clear winter dusks, visitors pair self-guided historical audio with returning owls, watching floodwater and weathering wood reshape the valley.  "
+          "Accounts of Harriet Tubman describe her imitating owl calls to signal people in hiding—an acoustic code built on close knowledge of the woods and trust. Here, reshaped valley depressions store floodwater to reduce peak flows and limit erosion. Where prolonged inundation kills existing trees, standing dead trunks remain as perches and foraging sites. Wood carvings by local artists and ecologists add cavities for owls, making the effects of flooding visible as evolving habitat. At winter dusk, visitors pause along the creek to listen for the distant call of an owl, as self-guided audio connects that sound to stories of flight and mutual support."
         ]
       },
       {
@@ -217,7 +212,7 @@
           },
           "At Signal Valley, flood mortality becomes habitat. Reshaped basins hold storm runoff while retained dead trees—carved by local artists and ecologists—serve as owl perches and nesting sites, linking nocturnal birding and audio storytelling with watershed care. ",
           {
-            "text": "Image courtesy of Jiewen Hu.",
+            "text": "Image by Jiewen Hu.",
             "italic": true
           }
         ]
@@ -226,10 +221,10 @@
         "type": "paragraph",
         "text": [
           {
-            "text": "Sheltering Woodland (Prescribed Fire & Survival Botany): ",
+            "text": "Sheltering Woodland (Seasonal Foraging and Habitat Restoration): ",
             "bold": true
           },
-          "Freedom seekers often traveled with few provisions, relying on keen botanical literacy to survive. In his 1849 narrative, Henry Bibb recalled eating wild pawpaws, persimmons, and grapes while fleeing with his family; in 1855, John Brown described subsisting on pine roots and sassafras buds. Extending Natural Lands’ prescribed-burn stewardship across the globally rare Unionville Serpentine Barrens, historically kept open by Indigenous fire, controlled burns and selective clearing restore a grassland mosaic, while native keystone edible shrubs along woodland edges offer cover and seasonal foraging, turning ongoing care into a living archive of survival knowledge.  "
+          "Freedom seekers often traveled with few provisions, relying on woodlands for concealment and food. In his 1849 narrative, Henry Bibb recalled eating pawpaws, persimmons, and grapes while fleeing with his family; in 1855, John Brown described sustaining himself on pine roots and sassafras buds. Here, prescribed burning and selective vegetation management maintain existing serpentine grasslands and restore suitable areas for species adapted to this habitat. Along woodland edges, native edible shrubs provide food and shelter for wildlife while creating opportunities for plant observation and foraging. Paired with storytelling, planting, and ongoing care, repeated visits let historical reflection develop alongside the landscape’s renewal."
         ]
       },
       {
@@ -245,7 +240,7 @@
           },
           "At Sheltering Woodland, ecological management doubles as cultural memory: prescribed fire and selective clearing revive serpentine grasslands while native edible shrubs along the woodland edge invite seasonal foraging and storytelling. ",
           {
-            "text": "Image courtesy of Jiewen Hu.",
+            "text": "Image by Jiewen Hu.",
             "italic": true
           }
         ]
@@ -254,10 +249,10 @@
         "type": "paragraph",
         "text": [
           {
-            "text": "Shadowed Ditch (Log Barriers, Moss & Dark-Sky Refuges): ",
+            "text": "Shadowed Ditch (Reading North After Dark): ",
             "bold": true
           },
-          "John Brown’s 1855 narrative recounts traveling after dusk and checking tree moss at daybreak to infer north. Uphill from the creek, guided evening walks test that clue firsthand—exploring both how natural signs aided orientation and where their reliability breaks down. Adapting USDA log-erosion-barrier practices, salvaged timber intercepts runoff, traps sediment, and creates the cool, moist microclimates moss needs to spread. Hand-notched logs, retained leaf litter, decaying wood, moist native grasses, and nectar wildflowers rebuild firefly habitat—paired with strict artificial-light limits, following Xerces Society guidelines, to preserve the darkness fireflies need to signal."
+          "John Brown’s 1855 narrative describes traveling after dusk and examining tree moss at daybreak to infer north. Uphill from the creek, guided evening walks test how environmental clues aided orientation and where their limits lie. Salvaged timber is arranged to intercept runoff and retain sediment, creating a shaded, moist microclimate where moss can spread. Hand-carved grooves in the logs, retained leaf litter, decaying wood, moist grasses, and nectar wildflowers provide refuges for firefly foraging and egg-laying. Limiting artificial light preserves the darkness fireflies need to communicate, while seasonal planting and care help native populations return."
         ]
       },
       {
@@ -273,7 +268,7 @@
           },
           "Along Shadowed Ditch, salvaged logs with hand-carved grooves intercept runoff, foster moss growth, and create moist microhabitats for native fireflies while preserving dark-sky conditions for nocturnal orientation. ",
           {
-            "text": "Image courtesy of Jiewen Hu.",
+            "text": "Image by Jiewen Hu.",
             "italic": true
           }
         ]
@@ -301,7 +296,7 @@
           },
           "Two interlocking calendars: large commemorative workdays (red)—marking the birthdays of Harriet Tubman, Eusebius Barnard, and William Still—prepare the land for quieter visits (black) timed to seasonal ecological shifts. ",
           {
-            "text": "Image courtesy of Jiewen Hu.",
+            "text": "Image by Jiewen Hu.",
             "italic": true
           }
         ]
@@ -313,7 +308,7 @@
       {
         "type": "paragraph",
         "text": [
-          "As memorial scholar James E. Young has noted, assigning monumental form to memory can quietly relieve communities of the obligation to remember. At ChesLen Preserve, a temporary Storytelling Center built from locally salvaged timber tests the reverse. Historical accounts and oral memories are inscribed across the floor beneath a suspended wax ceiling, informed by material tests of water-to-wax ratios under simulated solar heat. As daylight warms and softens the ceiling, the room opens to the sky while dripping wax gradually obscures—and eventually buries—the words below. What makes the room more visible also makes its stories less legible. Over time, the timber frame weathers away in what heritage scholar Caitlin DeSilvey terms “curated decay.” By keeping memory’s fragility in plain sight, the structure hands preservation back to the people who read, listen, and carry those stories beyond its walls."
+          "As memorial scholar James E. Young has noted, assigning monumental form to memory can quietly relieve communities of the obligation to remember. At ChesLen Preserve, a temporary Storytelling Center built from locally salvaged timber tests the reverse. Historical accounts and oral memories are inscribed across the floor beneath a suspended wax ceiling, informed by material tests of water-to-wax ratios under simulated solar heat. As daylight warms and softens the ceiling, the room opens to the sky while dripping wax gradually obscures—and eventually buries—the words below. What makes the room more visible also makes its stories less legible. Over time, the timber frame itself weathers away. By keeping memory’s fragility in plain sight, the structure hands preservation back to the people who read, listen, and carry those stories beyond its walls."
         ]
       },
       {
@@ -329,7 +324,7 @@
           },
           "Testing impermanence at material scale: varying water-to-wax ratios under simulated solar heat calibrate translucency, texture, and melt rates for the Storytelling Center’s suspended ceiling. ",
           {
-            "text": "Image courtesy of Jiewen Hu.",
+            "text": "Image by Jiewen Hu.",
             "italic": true
           }
         ]
@@ -347,7 +342,7 @@
           },
           "In the temporary Storytelling Center, daylight transforms the room while erasing its text—melting the suspended wax ceiling so dripping wax gradually buries the inscribed floor and shifts remembrance onto visitors. ",
           {
-            "text": "Image courtesy of Jiewen Hu.",
+            "text": "Image by Jiewen Hu.",
             "italic": true
           }
         ]
