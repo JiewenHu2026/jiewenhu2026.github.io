@@ -34,12 +34,12 @@
       {
         "url": "https://www.fws.gov/story/life-beyond-death-tree",
         "en": "standing dead trunks",
-        "zh": "枯立木"
+        "zh": "枯立木留在原地"
       },
       {
         "url": "https://docsouth.unc.edu/neh/bibb/bibb.html",
-        "en": "1849 narrative",
-        "zh": "1849 年的记述"
+        "en": "Henry Bibb’s 1849 narrative",
+        "zh": "亨利·比布在 1849 年的记述"
       },
       {
         "url": "https://docsouth.unc.edu/neh/jbrown/jbrown.html",
@@ -48,8 +48,8 @@
       },
       {
         "url": "https://www.natlands.org/news/prescribed-fire-progress/",
-        "en": "prescribed burning",
-        "zh": "计划烧除"
+        "en": "Prescribed burning",
+        "zh": "实施计划烧除"
       },
       {
         "url": "https://extension.psu.edu/keystone-shrubs-of-pennsylvania",
@@ -187,14 +187,14 @@
       {
         "type": "paragraph",
         "text": [
-          "At ChesLen Preserve, ecological restoration and historical interpretation work together on the same ground. Primary 19th-century accounts of flight inform applied restoration—linked by an on-site loop where timber cleared during grassland management is salvaged for erosion barriers and temporary structures elsewhere:"
+          "At ChesLen Preserve, ecological restoration and historical interpretation work together on the same ground. Nineteenth-century accounts of flight frame how visitors encounter the restoration—linked by an on-site loop where timber cleared during grassland management is salvaged for erosion barriers and temporary structures elsewhere:"
         ]
       },
       {
         "type": "paragraph",
         "text": [
           {
-            "text": "Signal Valley (Listening Across Water and Time): ",
+            "text": "Signal Valley (Flood Storage and Snag Habitat): ",
             "bold": true
           },
           "Accounts of Harriet Tubman describe her imitating owl calls to signal people in hiding—an acoustic code built on close knowledge of the woods and trust. Here, reshaped valley depressions store floodwater to reduce peak flows and limit erosion. Where prolonged inundation kills existing trees, standing dead trunks remain as perches and foraging sites. Wood carvings by local artists and ecologists add cavities for owls, making the effects of flooding visible as evolving habitat. At winter dusk, visitors pause along the creek to listen for the distant call of an owl, as self-guided audio connects that sound to stories of flight and mutual support."
@@ -222,10 +222,10 @@
         "type": "paragraph",
         "text": [
           {
-            "text": "Sheltering Woodland (Seasonal Foraging and Habitat Restoration): ",
+            "text": "Sheltering Woodland (Prescribed Burning and Native Shrubs): ",
             "bold": true
           },
-          "Freedom seekers often traveled with few provisions, relying on woodlands for concealment and food. In his 1849 narrative, Henry Bibb recalled eating pawpaws, persimmons, and grapes while fleeing with his family; in 1855, John Brown described sustaining himself on pine roots and sassafras buds. Here, prescribed burning and selective vegetation management maintain existing serpentine grasslands and restore suitable areas for species adapted to this habitat. Along woodland edges, native edible shrubs provide food and shelter for wildlife while creating opportunities for plant observation and foraging. Paired with storytelling, planting, and ongoing care, repeated visits let historical reflection develop alongside the landscape’s renewal."
+          "Freedom seekers often traveled with few provisions, relying on woodlands for concealment and food. Henry Bibb’s 1849 narrative recalls eating pawpaws, persimmons, and grapes while fleeing with his family. John Brown wrote in 1855 of surviving on pine roots and sassafras buds. Without fire, encroaching trees and invasive shrubs shade out rare serpentine grasslands. Prescribed burning and selective clearing keep the grassland open and sunlit for native plants and pollinators. Along the woodland edge, planted native edible shrubs replace invasive scrub, giving wildlife food and shelter while inviting seasonal foraging and storytelling."
         ]
       },
       {
@@ -250,7 +250,7 @@
         "type": "paragraph",
         "text": [
           {
-            "text": "Shadowed Ditch (Reading North After Dark): ",
+            "text": "Shadowed Ditch (Log Barriers and Firefly Habitat): ",
             "bold": true
           },
           "John Brown’s 1855 narrative describes traveling after dusk and examining tree moss at daybreak to infer north. Uphill from the creek, guided evening walks test how environmental clues aided orientation and where their limits lie. Salvaged timber is arranged to intercept runoff and retain sediment, creating a shaded, moist microclimate where moss can spread. Hand-carved grooves in the logs, retained leaf litter, decaying wood, moist grasses, and nectar wildflowers provide refuges for firefly foraging and egg-laying. Limiting artificial light preserves the darkness fireflies need to communicate, while seasonal planting and care help native populations return."
