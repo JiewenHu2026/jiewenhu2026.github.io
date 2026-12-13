@@ -68,7 +68,7 @@
       },
       {
         "url": "https://www.xerces.org/publications/brochures/firefly-conservation-guide-to-protecting-jewels-of-night",
-        "en": "darkness fireflies need to communicate",
+        "en": "darkness they need to communicate",
         "zh": "萤火虫传递信号所需的黑暗"
       },
       {
@@ -106,7 +106,7 @@
             "text": "Leaving Traces",
             "italic": true
           },
-          " is a conceptual proposal positioning ChesLen Preserve as a pilot for the Brandywine Greenway. It explores a question relevant to cultural landscapes everywhere: What if collective stewardship worked alongside places of gathering to keep history alive? Four transferable strategies emerged from the project, offering ways to align historical interpretation, ecological repair, and long-term community care."
+          " is a conceptual proposal positioning ChesLen Preserve as a pilot for the Brandywine Greenway. It explores a question relevant to cultural landscapes everywhere: What if ongoing land care, not just monuments or gathering spaces, carried a place’s history forward? Four transferable strategies emerged from the project, showing how historical interpretation, ecological repair, and long-term community care can reinforce one another."
         ]
       },
       {
@@ -134,7 +134,7 @@
       {
         "type": "paragraph",
         "text": [
-          "Stretching modest budgets across a greenway corridor calls for a lighter, phased approach. By overlaying historical and community anchors—documented Underground Railroad stations, trails, and nearby schools—with ecological pressures like flood severity and invasive spread, designers can prioritize lower-cost interventions across a wider regional network."
+          "Stretching modest budgets across a greenway corridor calls for a lighter, phased approach. Overlaying historical and community anchors—documented Underground Railroad stations, trails, and nearby schools—with ecological pressures like flood severity and invasive spread focuses limited funding where cultural memory and ecological urgency overlap."
         ]
       },
       {
@@ -186,7 +186,13 @@
       {
         "type": "paragraph",
         "text": [
-          "At ChesLen Preserve, ecological restoration and historical interpretation work together on the same ground. Nineteenth-century accounts of flight frame how visitors encounter the restoration—linked by an on-site loop where timber cleared during grassland management is salvaged for erosion barriers and temporary structures elsewhere:"
+          "At ChesLen Preserve, ecological restoration and historical interpretation unfold on the same ground. Rather than recreating historical scenes, ongoing restoration lets visitors encounter the landscape cues that recur in nineteenth-century accounts of flight. In turn, those accounts connect routine ecological maintenance to local memory."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": [
+          "An on-site timber-salvage loop connects three sites across the preserve:"
         ]
       },
       {
@@ -224,7 +230,7 @@
             "text": "Sheltering Woodland (Serpentine Grassland Restoration): ",
             "bold": true
           },
-          "Freedom seekers often traveled with few provisions, relying on woodlands for concealment and food. Henry Bibb’s 1849 narrative recalls eating pawpaws, persimmons, and grapes while fleeing with his family. John Brown wrote in 1855 of surviving on pine roots and sassafras buds. Without fire, encroaching trees and invasive shrubs shade out rare serpentine grasslands. Prescribed burning and selective clearing keep the grassland open and sunlit for native plants and pollinators. Along the woodland edge, planted native edible shrubs replace invasive scrub, giving wildlife food and shelter while inviting seasonal foraging and storytelling."
+          "Freedom seekers often traveled with few provisions, relying on woodlands for concealment and food. Henry Bibb’s 1849 narrative recalls eating pawpaws, persimmons, and grapes while fleeing with his family. John Brown wrote in 1855 of surviving on pine roots and sassafras buds. Prescribed burning and selective clearing hold back encroaching trees, keeping rare serpentine grasslands open and sunlit for native plants and pollinators. Along the woodland edge, planted native edible shrubs replace invasive scrub, giving wildlife food and shelter while inviting seasonal foraging and storytelling."
         ]
       },
       {
@@ -252,7 +258,7 @@
             "text": "Shadowed Ditch (Runoff Interception and Native Firefly Restoration): ",
             "bold": true
           },
-          "John Brown’s 1855 narrative describes traveling after dusk and examining tree moss at daybreak to infer north. Uphill from the creek, guided evening walks test how environmental clues aided orientation and where their limits lie. Salvaged timber is arranged to intercept runoff and retain sediment, creating a shaded, moist microclimate where moss can spread. Hand-carved grooves in the logs, retained leaf litter, decaying wood, moist grasses, and nectar wildflowers provide refuges for firefly foraging and egg-laying. Limiting artificial light preserves the darkness fireflies need to communicate, while seasonal planting and care help native populations return."
+          "John Brown’s 1855 narrative describes traveling after dusk and examining tree moss at daybreak to infer north. Uphill from the creek, guided evening walks test how environmental clues aided orientation and where their limits lie. Salvaged timber is arranged to intercept runoff and retain sediment, creating a shaded, moist microclimate where moss can spread. To help native fireflies return, hand-carved grooves in the logs, leaf litter, and nectar wildflowers support foraging and egg-laying. Limiting artificial light preserves the darkness they need to communicate."
         ]
       },
       {
@@ -312,7 +318,12 @@
       {
         "type": "paragraph",
         "text": [
-          "As memorial scholar James E. Young has noted, assigning monumental form to memory can quietly relieve communities of the obligation to remember. At ChesLen Preserve, a temporary Storytelling Center built from locally salvaged timber tests the reverse. Historical accounts and oral memories are inscribed across the floor beneath a suspended wax ceiling, informed by material tests of water-to-wax ratios under simulated solar heat. As daylight warms and softens the ceiling, the room opens to the sky while dripping wax gradually obscures—and eventually buries—the words below. What makes the room more visible also makes its stories less legible. Over time, the timber frame itself weathers away. By keeping memory’s fragility in plain sight, the structure hands preservation back to the people who read, listen, and carry those stories beyond its walls."
+          "In ",
+          {
+            "text": "The Texture of Memory",
+            "italic": true
+          },
+          " (1993), memorial scholar James E. Young warns that “once we assign monumental form to memory, we have to some degree divested ourselves of the obligation to remember.” At ChesLen Preserve, a temporary Storytelling Center built from locally salvaged timber tests the reverse. Historical accounts and oral memories are inscribed across the floor beneath a suspended wax ceiling, informed by material tests of water-to-wax ratios under simulated solar heat. As daylight warms and softens the ceiling, the room opens to the sky while dripping wax gradually obscures—and eventually buries—the words below. What makes the room more visible also makes its stories less legible. Over time, the timber frame itself weathers away. By keeping memory’s fragility in plain sight, the structure hands preservation back to the people who read, listen, and carry those stories beyond its walls."
         ]
       },
       {
