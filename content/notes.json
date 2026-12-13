@@ -102,7 +102,6 @@
       {
         "type": "paragraph",
         "text": [
-          "Developed in a 2023 University of Pennsylvania studio advised by Todd Montgomery and Ellen Neises, ",
           {
             "text": "Leaving Traces",
             "italic": true
@@ -356,6 +355,21 @@
         "type": "paragraph",
         "text": [
           "Traces record how a community chooses to care for a place. Honoring history does not require holding nature still. When landscape architects treat maintenance cycles, material loops, and impermanence as storytelling mediums, stewardship stops being an afterthought and becomes what each generation leaves for the next."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": [
+          {
+            "text": "Author’s Note: ",
+            "bold": true,
+            "italic": true
+          },
+          "Leaving Traces",
+          {
+            "text": " originated in a University of Pennsylvania studio led by Ellen Neises and instructed by Todd Montgomery, and has been further developed since graduation.",
+            "italic": true
+          }
         ]
       },
       {
