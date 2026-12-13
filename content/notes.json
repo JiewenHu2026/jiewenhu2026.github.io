@@ -17,9 +17,9 @@
         "zh": "地下铁路"
       },
       {
-        "url": "https://www.brandywine.org/conservancy/greenway",
-        "en": "Brandywine Greenway",
-        "zh": "布兰迪万绿道"
+        "url": "https://www.brandywine.org/conservancy/brandywine-creek-greenway/about-greenway",
+        "en": "expanding Brandywine Creek Greenway framework",
+        "zh": "布兰迪万溪绿道计划"
       },
       {
         "url": "https://www.press.uillinois.edu/books/?id=p079542",
@@ -87,9 +87,9 @@
         "zh": "威廉·斯蒂尔"
       },
       {
-        "url": "https://www.harvarddesignmagazine.org/articles/memory-and-counter-memory/",
-        "en": "James E. Young",
-        "zh": "詹姆斯·E·扬（James E. Young）"
+        "url": "https://yalebooks.yale.edu/book/9780300059915/the-texture-of-memory/",
+        "en": "The Texture of Memory",
+        "zh": "《记忆的质地》"
       }
     ],
     "blocks": [
@@ -102,11 +102,12 @@
       {
         "type": "paragraph",
         "text": [
+          "Built under the expanding Brandywine Creek Greenway framework—launched in 2013 to mitigate flooding, protect natural resources, and preserve historic landscapes while fostering recreation and river education—",
           {
             "text": "Leaving Traces",
             "italic": true
           },
-          " is a conceptual proposal positioning ChesLen Preserve as a pilot for the Brandywine Greenway. Rather than trying to freeze a single moment in time, the project tests how tending a changing landscape can keep history alive. Four transferable strategies emerged from the project, showing how historical interpretation, ecological repair, and long-term community care can reinforce one another."
+          " is a conceptual proposal positioning ChesLen Preserve as a regional pilot. Rather than trying to freeze a single moment in time, the project tests how tending a changing landscape can keep history alive. Four transferable strategies emerged from the project, showing how historical interpretation, ecological repair, and long-term community care can reinforce one another."
         ]
       },
       {
@@ -202,7 +203,7 @@
             "text": "Signal Valley (Flood Storage and Snag Habitat): ",
             "bold": true
           },
-          "Accounts of Harriet Tubman describe her imitating owl calls to signal people in hiding—an acoustic code built on close knowledge of the woods and trust. Here, reshaped valley depressions store floodwater to reduce peak flows and limit erosion. Where prolonged inundation kills existing trees, standing dead trunks remain as perches and foraging sites. Wood carvings by local artists and ecologists add cavities for owls, making the effects of flooding visible as evolving habitat. At winter dusk, visitors pause along the creek to listen for the distant call of an owl, as self-guided audio connects that sound to stories of flight and mutual support."
+          "Accounts of Harriet Tubman describe her imitating owl calls to signal people in hiding—an acoustic code built on close knowledge of the woods and trust. Here, reshaped valley depressions store floodwater to reduce peak flows and limit erosion. Where prolonged inundation kills existing trees, standing dead trunks remain as perches and foraging sites. Wood carvings by local artists and ecologists add cavities for owls, making the effects of flooding visible as an evolving habitat. At winter dusk, visitors pause along the creek to listen for the distant call of an owl, as self-guided audio connects that sound to stories of flight and mutual support."
         ]
       },
       {
