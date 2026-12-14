@@ -203,6 +203,27 @@ function philadelphiaClock(language, indent = '') {
   ].map((line) => indent + line).join('\n');
 }
 
+// Match the same artwork in both languages, including previews and book pages
+// whose img elements are created after the HTML has loaded.
+const darkArtwork = [
+  'media/leaving-traces/',
+  'media/back-to-roots/comic-',
+  'media/whispers-beyond-the-looking-glass/web/hand-drawn-render.webp',
+  ...[1, 2, 4, 5, 6, 8, 9].map(n => `media/notes/designing-beyond-daylight-and-permanence/figure-${n}.jpg`),
+];
+
+// In 8-bit sRGB the wax backdrops are #040001 and #100000. Fade a black
+// matte out between R + 3G + 3B = 26 and 40, leaving brighter colors intact.
+const blackBackdrop = `<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="black-backdrop" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" result="matte"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -19.125 -57.375 -57.375 0 3"/>
+      <feComposite in="matte" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+</svg>`;
+
 function layout({ body, title, description, prefix, route, language, socialImage, alternateRoute = route, hasBook = false, notFound = false }) {
   const assets = assetPrefix(prefix, language);
   const home = route === '';
@@ -273,9 +294,15 @@ function layout({ body, title, description, prefix, route, language, socialImage
     '  <script defer src="' + assets + 'assets/vendor/page-flip-2.0.7.browser.js"></script>',
     '  <script defer src="' + assets + 'assets/comic-reader.js?v=' + comicScriptVersion + '"></script>',
   );
+  const backdrops = darkArtwork.filter(path => body.includes(path));
+  if (backdrops.length) {
+    tags.push('  <style>', '    ' + backdrops.map(path => `img[src*="${path}"]`).join(',\n    ') +
+      ' { filter: url(#black-backdrop) }', '  </style>');
+  }
   tags.push(
     '</head>',
     '<body' + (project ? ' class="project-body"' : '') + archiveAttributes + '>',
+    ...(backdrops.length ? [blackBackdrop] : []),
     '<a class="skip-link" href="#main-content">' + t(language, 'Skip to content', '跳转到正文') + '</a>',
     siteHeader(prefix, route, language, alternateRoute),
     body,
