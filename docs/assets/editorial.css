@@ -80,8 +80,16 @@
   color: var(--accent);
 }
 
-.home-work-index span {
+.home-work-index > span {
   color: var(--quiet);
+}
+
+.home-work-index a > span[lang="zh-Hans"] {
+  font: 400 .8em/1 "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+  letter-spacing: normal;
+  margin-inline-start: .06em;
+  vertical-align: .08em;
+  white-space: nowrap;
 }
 
 .home-index-preview {

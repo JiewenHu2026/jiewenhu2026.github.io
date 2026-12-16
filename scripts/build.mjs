@@ -315,7 +315,7 @@ function layout({ body, title, description, prefix, route, language, socialImage
 const introduction = 'Landscape design and research on how places hold memory and change over time.';
 const biography = 'Jiewen Hu is a landscape designer based in Philadelphia. Her work explores how landscapes hold memory and how ecological repair can support communities.';
 const featuredSlugs = ['leaving-traces', 'back-to-roots', 'from-ruins-to-roots', 'ground-in-friction'];
-const lastProjectSlugs = ['the-latent-ground', 'not-quite-order', 'whispers-beyond-the-looking-glass'];
+const lastProjectSlugs = ['the-latent-ground', 'for-whoever-comes-next', 'not-quite-order', 'whispers-beyond-the-looking-glass'];
 
 function projectMedia(project, file) {
   return 'media/' + localPath(project.slug) + '/' + localPath(file);
@@ -340,9 +340,12 @@ function orderedProjects(projects) {
 const homeTitle = 'Jiewen Hu | Landscape Architecture';
 
 function homePage() {
-  const index = orderedProjects(projects).map((project) =>
-    '      <a href="./work/' + localPath(project.slug) + '/" data-project="' + project.slug + '" data-preview="./' + projectCover(project).src + '">' + escape(project.title) + '</a>'
-  ).join('\n      <span aria-hidden="true">·</span>\n');
+  const index = orderedProjects(projects).map((project) => {
+    const chineseTitle = project.showChineseTitleOnHome && projectTranslations[project.slug]?.title;
+    const translation = chineseTitle ? '&nbsp;<span lang="zh-Hans">' + escape(chineseTitle) + '</span>' : '';
+    return '      <a href="./work/' + localPath(project.slug) + '/" data-project="' + project.slug +
+      '" data-preview="./' + projectCover(project).src + '">' + escape(project.title) + translation + '</a>';
+  }).join('\n      <span aria-hidden="true">·</span>\n');
   const body = [
     '<main id="main-content" class="portfolio-home">',
     '  <h1 class="sr-only">' + homeTitle + '</h1>',
