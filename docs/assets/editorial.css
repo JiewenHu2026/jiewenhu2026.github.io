@@ -98,19 +98,17 @@
 
 .home-index-preview {
   position: fixed;
-  z-index: 4;
+  z-index: 7;
   width: min(56vw, 680px, calc((100svh - 24px) * 1.3333));
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  background-color: var(--surface);
   visibility: hidden;
-  opacity: 0;
   pointer-events: none;
-  transition: opacity .2s ease;
 }
 
 .home-index-preview.is-visible {
   visibility: visible;
-  opacity: .55;
 }
 
 .home-bio {
@@ -643,12 +641,6 @@
   }
 
   .project-essay-summary { padding-top: 7px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-index-preview {
-    transition: none;
-  }
 }
 
 @media (max-width: 479px) {
