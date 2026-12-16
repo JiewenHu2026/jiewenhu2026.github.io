@@ -99,7 +99,7 @@
 .home-index-preview {
   position: fixed;
   z-index: 7;
-  width: min(56vw, 680px, calc((100svh - 24px) * 1.3333));
+  width: min(68vw, 840px, calc((100svh - var(--site-header-height) - 24px) * 4 / 3));
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background-color: var(--surface);

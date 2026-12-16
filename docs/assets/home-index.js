@@ -5,6 +5,7 @@
   const index = stage?.querySelector('.home-work-index');
   if (!index) return;
 
+  const header = document.querySelector('.site-header');
   const preview = new Image();
   preview.alt = '';
   preview.className = 'home-index-preview';
@@ -34,7 +35,7 @@
     const left = x + width + gap < clientWidth - padding ? x + gap : x - width - gap;
     const top = y + height + gap < clientHeight - padding ? y + gap : y - height - gap;
     preview.style.left = Math.max(padding, left) + 'px';
-    preview.style.top = Math.max(padding, top) + 'px';
+    preview.style.top = Math.max((header?.offsetHeight ?? 0) + padding, top) + 'px';
     if (preview.complete && preview.naturalWidth) preview.classList.add('is-visible');
   }
 
