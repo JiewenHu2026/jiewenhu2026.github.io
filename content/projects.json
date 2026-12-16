@@ -123,6 +123,65 @@
     ]
   },
   {
+    "slug": "for-whoever-comes-next",
+    "cover": "cover.webp",
+    "coverAlt": "Garden perspectives showing visitors among rotating translucent blue panels and at the note exchange installation",
+    "coverSize": {
+      "width": 800,
+      "height": 566
+    },
+    "title": "For Whoever Comes Next",
+    "subtitle": "待逢园",
+    "year": 2026,
+    "type": "Garden competition proposal",
+    "location": "Domaine de Chaumont-sur-Loire, Chaumont-sur-Loire, France",
+    "summary": "A garden inspired by The Peony Pavilion invites strangers to reshape one another’s paths through rotating translucent panels and an exchange of notes.",
+    "storyTitle": "For Whoever Comes Next",
+    "story": [
+      "Years after Du Liniang's death, her portrait remains hidden beneath a stone in a garden. Liu Mengmei discovers it—the image of a woman he has never met, yet one who had loved him in a dream. In The Peony Pavilion, a sixteenth-century Chinese play still performed today, an unlikely discovery gives rise to a love story. What makes it possible is not the portrait alone, but Liu's choice to believe in and pursue someone he has never known.",
+      "Our garden, too, begins with what someone else leaves behind. A turn of a translucent panel opens a passage, but quietly changes the path for whoever follows. Two paths run close enough for strangers to sense one another, yet never quite meet. At their ends, a note slips across to the opposite side. Perhaps it is read; perhaps it waits. To take it, someone must leave another behind. Each visitor enters a story already shaped by someone who is no longer there, free to decide whether and how to continue it, without knowing who may come next.",
+      "When the festival ends, the garden disappears, but its panels remain. Released from the arrangement that once shaped encounters, they travel beyond the garden, carrying traces of what came before, but no prescribed role in what comes next. Like the notes left for strangers, they pass into other hands, where their meaning and future can no longer be determined by those who left them behind."
+    ],
+    "credits": [
+      {
+        "label": "Design team",
+        "value": "Jiewen Hu, Yuehui Gong, Dingwen Wu, Wei Xia, Zicheng (Kai) Zhao"
+      },
+      {
+        "label": "Competition",
+        "value": "International Garden Festival of Chaumont-sur-Loire 2026"
+      }
+    ],
+    "slides": [
+      {
+        "file": "web/02-colored-atmosphere-sketch.webp",
+        "alt": "Garden perspectives showing visitors among rotating translucent blue panels and at the note exchange installation",
+        "caption": "Project overview",
+        "label": "Project overview"
+      },
+      {
+        "file": "web/01-site-plan.webp",
+        "alt": "Site plan showing branching garden paths, rotating panels, the note exchange installation and an accessible route",
+        "caption": "Garden plan",
+        "label": "Garden plan"
+      },
+      {
+        "file": "web/03-free-page.webp",
+        "alt": "Diagrams showing how sunlight colors the rotating panels over time and how visitors exchange notes in capsules",
+        "caption": "Light and the exchange of notes",
+        "label": "Light and the exchange of notes"
+      },
+      {
+        "file": "web/04-planting.webp",
+        "alt": "Planting plan, seasonal species chart and garden elevation showing how planting shapes views and casts shadows on the panels",
+        "caption": "Planting plan and seasonal change",
+        "label": "Planting plan and seasonal change"
+      }
+    ],
+    "awards": [],
+    "source": "https://djkydesign.github.io/project.html?slug=JH_261206_To%20Whoever%20Comes%20next"
+  },
+  {
     "slug": "soil-holds",
     "coverSize": { "width": 4167, "height": 2267 },
     "title": "Soil Holds: Matter, Memory, Commons",

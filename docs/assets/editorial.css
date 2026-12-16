@@ -33,7 +33,7 @@
   pointer-events: auto;
 }
 
-:is(.home-work-index, .selected-projects) :is([data-project="leaving-traces"], [data-project="the-latent-ground"]) {
+:is(.home-work-index, .selected-projects) :is([data-project="leaving-traces"], [data-project="the-latent-ground"], [data-project="for-whoever-comes-next"]) {
   font-family: var(--serif);
   --home-title-spacing: -.06em;
 }
@@ -51,7 +51,7 @@
   --home-title-size: .91em;
 }
 
-:is(.home-work-index, .selected-projects) :is([data-project="from-separation-to-ambiguity"], [data-project="whispers-beyond-the-looking-glass"]) {
+:is(.home-work-index, .selected-projects) :is([data-project="from-separation-to-ambiguity"], [data-project="whispers-beyond-the-looking-glass"], [data-project="for-whoever-comes-next"]:lang(en)) {
   font-style: italic;
 }
 
@@ -68,6 +68,7 @@
 :lang(zh-Hans) :is(.home-work-index, .selected-projects) :is(
   [data-project="leaving-traces"],
   [data-project="back-to-roots"],
+  [data-project="for-whoever-comes-next"],
   [data-project="soil-holds"],
   [data-project="the-latent-ground"],
   [data-project="whispers-beyond-the-looking-glass"]
@@ -197,6 +198,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.home-index-preview[src$="/for-whoever-comes-next/cover.webp"],
+.selected-project-card[href$="/for-whoever-comes-next/"] .selected-project-image {
+  aspect-ratio: 800 / 566;
 }
 
 .selected-project-card[href$="/from-ruins-to-roots/"] .selected-project-image {
