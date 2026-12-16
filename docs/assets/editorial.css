@@ -84,8 +84,12 @@
   color: var(--quiet);
 }
 
-.home-work-index a > span[lang="zh-Hans"] {
-  font: 400 .8em/1 "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+.home-work-index a > span[lang="zh-Hans"],
+.selected-project-title > span[lang="zh-Hans"] {
+  font-family: "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+  font-size: .8em;
+  font-style: normal;
+  line-height: 1;
   letter-spacing: normal;
   margin-inline-start: .06em;
   vertical-align: .08em;
@@ -244,6 +248,11 @@
   line-height: 1.4;
   letter-spacing: .105em;
   text-transform: uppercase;
+}
+
+.selected-project-title:has(> span[lang="zh-Hans"]) {
+  letter-spacing: .075em;
+  text-wrap: balance;
 }
 
 .selected-project-location {

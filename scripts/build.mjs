@@ -337,14 +337,19 @@ function orderedProjects(projects) {
   ];
 }
 
+function projectListingTitle(project, language) {
+  const title = escape(project.title);
+  if (language !== 'en' || !project.showChineseTitleInListings) return title;
+  const chineseTitle = projectTranslations[project.slug]?.title;
+  return chineseTitle ? title + '&nbsp;<span lang="zh-Hans">' + escape(chineseTitle) + '</span>' : title;
+}
+
 const homeTitle = 'Jiewen Hu | Landscape Architecture';
 
 function homePage() {
   const index = orderedProjects(projects).map((project) => {
-    const chineseTitle = project.showChineseTitleOnHome && projectTranslations[project.slug]?.title;
-    const translation = chineseTitle ? '&nbsp;<span lang="zh-Hans">' + escape(chineseTitle) + '</span>' : '';
     return '      <a href="./work/' + localPath(project.slug) + '/" data-project="' + project.slug +
-      '" data-preview="./' + projectCover(project).src + '">' + escape(project.title) + translation + '</a>';
+      '" data-preview="./' + projectCover(project).src + '">' + projectListingTitle(project, 'en') + '</a>';
   }).join('\n      <span aria-hidden="true">·</span>\n');
   const body = [
     '<main id="main-content" class="portfolio-home">',
@@ -413,7 +418,7 @@ function projectIndexCard(project, index, language) {
     '        <a class="selected-project-card" href="../work/' + localPath(project.slug) + '/">',
     '          <span class="selected-project-image"><img src="' + assetPrefix('../', language) + cover.src + '" alt=""' + dimensions + loading + ' decoding="async"></span>',
     '          <span class="selected-project-caption">',
-    '            <span class="selected-project-title" data-project="' + project.slug + '">' + escape(project.title) + '</span>',
+    '            <span class="selected-project-title" data-project="' + project.slug + '">' + projectListingTitle(project, language) + '</span>',
     '            <span class="selected-project-location">' + escape(project.location) + '</span>',
     '          </span>',
     '        </a>',

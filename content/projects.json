@@ -132,7 +132,7 @@
     },
     "title": "For Whoever Comes Next",
     "subtitle": "待逢园",
-    "showChineseTitleOnHome": true,
+    "showChineseTitleInListings": true,
     "year": 2026,
     "type": "Garden competition proposal",
     "location": "Domaine de Chaumont-sur-Loire, Chaumont-sur-Loire, France",
